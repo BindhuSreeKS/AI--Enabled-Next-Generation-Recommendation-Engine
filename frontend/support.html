@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChicAI | Customer Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --lavender: #E8D5F2;
+            --lavender-dark: #C9A8E0;
+            --blush: #FFE4EC;
+            --blush-dark: #FFB8D1;
+            --mint: #D4F5E9;
+            --mint-dark: #A8E6CE;
+            --cream: #FFF9F0;
+            --text-primary: #2D2A4A;
+            --text-secondary: #6B6587;
+            --accent-purple: #9B7BCC;
+            --accent-pink: #F78FB3;
+            --button-gradient: linear-gradient(135deg, #C9A8E0 0%, #FFB8D1 100%);
+            --radius-lg: 24px;
+            --shadow-soft: 0 4px 20px rgba(155, 123, 204, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(200, 168, 224, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--button-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--lavender);
+            color: var(--accent-purple);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--lavender-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .support-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--lavender);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent-purple);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(247, 143, 179, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .tickets-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .ticket-card {
+            background: var(--cream);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .ticket-number {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .ticket-subject {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .ticket-message {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .ticket-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-open {
+            background: var(--blush);
+            color: var(--accent-pink);
+        }
+
+        .status-in-progress {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status-resolved {
+            background: var(--mint);
+            color: #155724;
+        }
+
+        .status-closed {
+            background: #E2E3E5;
+            color: #383D41;
+        }
+
+        .admin-response {
+            background: white;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 0.75rem;
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .admin-response-label {
+            font-size: 0.75rem;
+            color: var(--accent-purple);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state span {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            background: var(--mint);
+            color: #155724;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .error-message {
+            background: var(--blush);
+            color: #721C24;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--lavender);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-item span {
+            font-size: 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="/" class="logo">ChicAI</a>
+        <a href="/" class="back-btn">← Back to Store</a>
+    </header>
+
+    <div class="container">
+        <!-- Submit Ticket Form -->
+        <div class="support-card">
+            <h2>💌 Submit a Support Request</h2>
+
+            <div id="success-msg" class="success-message">
+                Ticket submitted successfully! We'll get back to you soon 💖
+            </div>
+            <div id="error-msg" class="error-message">
+                Error submitting ticket. Please try again.
+            </div>
+
+            <form id="support-form">
+                <div class="form-group">
+                    <label>Issue Category</label>
+                    <select id="category" required>
+                        <option value="">Select a category...</option>
+                        <option value="Order Issue">📦 Order Issue</option>
+                        <option value="Payment Issue">💳 Payment Issue</option>
+                        <option value="Product Inquiry">👗 Product Inquiry</option>
+                        <option value="Account Issue">👤 Account Issue</option>
+                        <option value="Shipping">🚚 Shipping</option>
+                        <option value="Returns & Refunds">↩️ Returns & Refunds</option>
+                        <option value="Other">❓ Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Order ID (Optional)</label>
+                    <input type="text" id="order-id" placeholder="e.g., CHI-00001">
+                </div>
+
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="subject" placeholder="Brief description of your issue" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="message" placeholder="Please describe your issue in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="priority">
+                        <option value="Low">🟢 Low</option>
+                        <option value="Medium" selected>🟡 Medium</option>
+                        <option value="High">🟠 High</option>
+                        <option value="Urgent">🔴 Urgent</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submit-btn">Submit Request ✨</button>
+            </form>
+
+            <div class="contact-info">
+                <h3 style="margin-bottom: 1rem; font-size: 1rem;">Other Ways to Reach Us</h3>
+                <div class="contact-item">
+                    <span>📧</span> support@chicai.com
+                </div>
+                <div class="contact-item">
+                    <span>📞</span> +91 1800-CHIC-AI (1800-244-224)
+                </div>
+                <div class="contact-item">
+                    <span>⏰</span> Mon-Sat, 9 AM - 6 PM IST
+                </div>
+            </div>
+        </div>
+
+        <!-- My Tickets -->
+        <div class="support-card">
+            <h2>📋 My Support Tickets</h2>
+
+            <div id="tickets-container" class="tickets-list">
+                <div class="empty-state">
+                    <span>🎫</span>
+                    <p>No tickets found</p>
+                    <p style="font-size: 0.9rem;">Submit a request and it will appear here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        const token = localStorage.getItem('chicai-token');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!token) {
+                window.location.href = '/auth.html?redirect=support.html';
+                return;
+            }
+            loadTickets();
+        });
+
+        async function loadTickets() {
+            const container = document.getElementById('tickets-container');
+
+            try {
+                const response = await fetch(`${API_URL}/support`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+
+                if (result.success && result.data.tickets.length > 0) {
+                    container.innerHTML = result.data.tickets.map(ticket => `
+                        <div class="ticket-card">
+                            <div class="ticket-header">
+                                <div>
+                                    <div class="ticket-number">${ticket.ticketNumber} • ${ticket.category}</div>
+                                    <div class="ticket-subject">${ticket.subject}</div>
+                                </div>
+                                <span class="ticket-status status-${ticket.status.toLowerCase().replace(' ', '-')}">${ticket.status}</span>
+                            </div>
+                            <div class="ticket-message">${ticket.message.substring(0, 100)}${ticket.message.length > 100 ? '...' : ''}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">
+                                Created: ${new Date(ticket.createdAt).toLocaleDateString()}
+                            </div>
+                            ${ticket.adminResponse ? `
+                                <div class="admin-response">
+                                    <div class="admin-response-label">Admin Response</div>
+                                    <div style="font-size: 0.9rem;">${ticket.adminResponse}</div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <span>🎫</span>
+                            <p>No tickets found</p>
+                            <p style="font-size: 0.9rem;">Submit a request and it will appear here</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading tickets:', error);
+            }
+        }
+
+        document.getElementById('support-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submit-btn');
+            const successMsg = document.getElementById('success-msg');
+            const errorMsg = document.getElementById('error-msg');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting... 💫';
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            const ticketData = {
+                category: document.getElementById('category').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                orderId: document.getElementById('order-id').value,
+                priority: document.getElementById('priority').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/support`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(ticketData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    successMsg.style.display = 'block';
+                    document.getElementById('support-form').reset();
+                    loadTickets();
+                } else {
+                    errorMsg.textContent = result.message || 'Error submitting ticket. Please try again.';
+                    errorMsg.style.display = 'block';
+                }
+            } catch (error) {
+                errorMsg.textContent = 'Server error. Please try again later.';
+                errorMsg.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Request ✨';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChicAI | Admin Master Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --lavender: #E8D5F2;
+            --lavender-dark: #C9A8E0;
+            --blush: #FFE4EC;
+            --blush-dark: #FFB8D1;
+            --mint: #D4F5E9;
+            --mint-dark: #A8E6CE;
+            --cream: #FFF9F0;
+            --text-primary: #2D2A4A;
+            --text-secondary: #6B6587;
+            --accent-purple: #9B7BCC;
+            --accent-pink: #F78FB3;
+            --sidebar-width: 280px;
+            --radius-lg: 24px;
+            --shadow-soft: 0 4px 20px rgba(155, 123, 204, 0.15);
+            --button-gradient: linear-gradient(135deg, #C9A8E0 0%, #FFB8D1 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        aside {
+            width: var(--sidebar-width);
+            background: white;
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            border-right: 1px solid var(--lavender);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--button-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--lavender);
+            color: var(--accent-purple);
+        }
+
+        .nav-link span {
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem 3rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Dashboard Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-top: 0.5rem;
+        }
+
+        /* Tables */
+        .admin-table-container {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid var(--lavender);
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--cream);
+        }
+
+        .status-pill {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Content Sections */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Forms */
+        .btn-primary {
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--lavender);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--lavender);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-purple);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Customers & Chat Sections */
+        #customers-view,
+        #chat-view,
+        #settings-view {
+            display: none;
+        }
+
+        #customers-view.active,
+        #chat-view.active,
+        #settings-view.active {
+            display: block;
+        }
+
+        .chat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-purple);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .chat-item {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .user-msg {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .ai-msg {
+            color: var(--accent-purple);
+        }
+    </style>
+</head>
+
+<body>
+    <aside>
+        <div class="logo">ChicAI</div>
+        <nav>
+            <ul>
+                <li><a class="nav-link active" onclick="showView('dashboard')"><span>📊</span> Dashboard</a></li>
+                <li><a class="nav-link" onclick="showView('products')"><span>👗</span> Products</a></li>
+                <li><a class="nav-link" onclick="showView('orders')"><span>🛍️</span> Orders</a></li>
+                <li><a class="nav-link" onclick="showView('customers')"><span>👥</span> Customers</a></li>
+                <li><a class="nav-link" onclick="showView('support')"><span>🎫</span> Support Tickets</a></li>
+                <li><a class="nav-link" onclick="showView('chat')"><span>✨</span> Stella AI</a></li>
+                <li><a class="nav-link" onclick="showView('settings')"><span>⚙️</span> Settings</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: auto;">
+            <a href="/" class="nav-link"><span>🏠</span> Back to Store</a>
+        </div>
+    </aside>
+
+    <main>
+        <div class="header">
+            <h1 id="view-title">Dashboard Overview</h1>
+            <div class="admin-profile">
+                <span id="admin-name">Master Admin</span>
+                <div
+                    style="width: 40px; height: 40px; background: var(--lavender); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                    A</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-view" class="view-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Revenue</span>
+                    <span class="stat-value" id="stat-revenue">₹0</span>
+                </div>
+                <div class="stat-card">
+                    <span>Total Orders</span>
+                    <span class="stat-value" id="stat-orders">0</span>
+                </div>
+                <div class="stat-card">
+                    <span>Active Products</span>
+                    <span class="stat-value" id="stat-products">0</span>
+                </div>
+                <div class="stat-card">
+                    <span>Conversations</span>
+                    <span class="stat-value" id="stat-chats">0</span>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <div class="stat-card" style="height: 400px;">
+                    <h3 style="margin-bottom: 1rem;">Sales Performance</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="stat-card" style="height: 400px;">
+                    <h3 style="margin-bottom: 1rem;">Inventory Distribution</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products-view" class="view-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Manage Inventory</h2>
+                <button class="btn-primary" onclick="openProductModal()">+ Add New Product</button>
+            </div>
+            <div class="admin-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Warehouse</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders-view" class="view-section">
+            <h2>Order Management</h2>
+            <div class="admin-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Customers Section -->
+        <section id="customers-view" class="view-section">
+            <h2>Customer Management</h2>
+            <div class="admin-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Support Tickets Section -->
+        <section id="support-view" class="view-section">
+            <h2>Support Tickets Management</h2>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="stat-card" style="flex: 1;">
+                    <span>Open</span>
+                    <span class="stat-value" id="stat-open" style="color: var(--accent-pink);">0</span>
+                </div>
+                <div class="stat-card" style="flex: 1;">
+                    <span>In Progress</span>
+                    <span class="stat-value" id="stat-progress" style="color: #856404;">0</span>
+                </div>
+                <div class="stat-card" style="flex: 1;">
+                    <span>Resolved</span>
+                    <span class="stat-value" id="stat-resolved" style="color: #155724;">0</span>
+                </div>
+            </div>
+            <div class="admin-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket #</th>
+                            <th>Customer</th>
+                            <th>Category</th>
+                            <th>Subject</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="support-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Stell AI Section -->
+        <section id="chat-view" class="view-section">
+            <h2>Stella AI Monitoring</h2>
+            <div id="chats-container" style="margin-top: 2rem;">
+                <p>Loading style conversations... ✨</p>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-view" class="view-section">
+            <h2>System Controls</h2>
+            <div
+                style="background: white; padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); margin-top: 2rem; max-width: 600px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div>
+                        <div style="font-weight: 700;">Maintenance Mode</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);">Disable store for maintenance
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="sys-maintenance">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div>
+                        <div style="font-weight: 700;">Checkout Enabled</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);">Enable/Disable order placement
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="sys-checkout" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button class="btn-primary" onclick="saveSystemConfig()">Save Configuration</button>
+            </div>
+        </section>
+
+        <!-- Other sections will follow the same pattern -->
+    </main>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProductModal()"
+                style="position:absolute; top:1rem; right:1.5rem; cursor:pointer; font-size:1.5rem;">&times;</span>
+            <h2 id="modal-title">Add New Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="p-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="p-category" required>
+                            <option value="Men's">Men's</option>
+                            <option value="Women's">Women's</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Footwear">Footwear</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subcategory</label>
+                        <input type="text" id="p-subcategory" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" id="p-price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity</label>
+                        <input type="number" id="p-stock" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Warehouse Location</label>
+                        <input type="text" id="p-warehouse" value="WH-A1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="p-description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="p-image" required>
+                </div>
+                <div style="display: flex; gap: 2rem; margin-top: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label class="switch">
+                            <input type="checkbox" id="p-active" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span style="font-size: 0.9rem;">Active Visibility</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label class="switch">
+                            <input type="checkbox" id="p-chatbot" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span style="font-size: 0.9rem;">Stell AI Visible</span>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn-primary" style="flex:1;">Save Product ✨</button>
+                    <button type="button" onclick="closeProductModal()"
+                        style="padding:0.75rem 1.5rem; border:2px solid var(--lavender); border-radius:12px; background:none; cursor:pointer;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+            ? 'http://localhost:5000/api'
+            : `${window.location.origin}/api`;
+        const token = localStorage.getItem('chicai-token');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAdminAuth();
+            loadDashboardStats();
+            loadSystemConfig();
+        });
+
+        function checkAdminAuth() {
+            const user = JSON.parse(localStorage.getItem('chicai-user'));
+            if (!token || !user || user.role !== 'admin') {
+                window.location.href = '/auth.html';
+            }
+            document.getElementById('admin-name').innerText = user.name;
+        }
+
+        function showView(viewId) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${viewId}-view`).classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            const titles = {
+                dashboard: 'Dashboard Overview',
+                products: 'Product Management',
+                orders: 'Order Management',
+                customers: 'Customer CRM',
+                support: 'Support Tickets',
+                chat: 'Stella AI Monitoring',
+                settings: 'System Controls'
+            };
+            document.getElementById('view-title').innerText = titles[viewId];
+
+            if (viewId === 'products') loadProducts();
+            if (viewId === 'orders') loadOrders();
+            if (viewId === 'customers') loadCustomers();
+            if (viewId === 'support') loadSupportTickets();
+            if (viewId === 'chat') loadChatSessions();
+            if (viewId === 'settings') loadSystemConfig();
+        }
+
+        async function loadDashboardStats() {
+            try {
+                const [statsRes, productsRes, chatRes] = await Promise.all([
+                    fetch(`${API_URL}/orders/admin/stats`, { headers: { 'Authorization': `Bearer ${token}` } }),
+                    fetch(`${API_URL}/products?limit=1`),
+                    fetch(`${API_URL}/ai/sessions`, { headers: { 'Authorization': `Bearer ${token}` } })
+                ]);
+
+                const sResult = await statsRes.json();
+                const pResult = await productsRes.json();
+                const cResult = await chatRes.json();
+
+                if (sResult.success) {
+                    const stats = sResult.data;
+                    document.getElementById('stat-revenue').innerText = `₹${stats.totalRevenue.toLocaleString('en-IN')}`;
+                    document.getElementById('stat-orders').innerText = stats.totalOrders;
+
+                    // Render Charts
+                    renderSalesChart(stats.monthlySales);
+                    renderCategoryChart(stats.categories);
+                }
+
+                if (pResult.success) {
+                    document.getElementById('stat-products').innerText = pResult.data.pagination.total;
+                }
+                if (cResult.success) {
+                    document.getElementById('stat-chats').innerText = cResult.data.sessions.length;
+                }
+            } catch (error) {
+                console.error('Stats error:', error);
+            }
+        }
+
+        function renderSalesChart(monthlySales) {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: monthlySales.map(m => months[m._id - 1]),
+                    datasets: [{
+                        label: 'Total Revenue (Incl. Tax) ₹',
+                        data: monthlySales.map(m => m.total),
+                        borderColor: '#9B7BCC',
+                        backgroundColor: 'rgba(155, 123, 204, 0.05)',
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }, {
+                        label: 'Net Sales Revenue (Excl. Tax) ₹',
+                        data: monthlySales.map(m => m.subtotal || m.total * 0.82), // Fallback for old data
+                        borderColor: '#D4F5E9',
+                        borderDash: [5, 5],
+                        backgroundColor: 'transparent',
+                        fill: false,
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }, {
+                        label: 'Orders',
+                        data: monthlySales.map(m => m.count || 0),
+                        borderColor: '#F78FB3',
+                        backgroundColor: 'transparent',
+                        fill: false,
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                boxWidth: 12,
+                                font: { size: 10, family: "'Poppins', sans-serif" }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            beginAtZero: true,
+                            title: { display: true, text: 'Revenue (₹)' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            beginAtZero: true,
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: 'Order Count' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderCategoryChart(categories) {
+            const ctx = document.getElementById('categoryChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: categories.map(c => c._id),
+                    datasets: [{
+                        data: categories.map(c => c.total),
+                        backgroundColor: ['#E8D5F2', '#FFE4EC', '#D4F5E9', '#FFF9F0', '#9B7BCC', '#F78FB3']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+
+        async function loadProducts() {
+            const tableBody = document.getElementById('products-table-body');
+            tableBody.innerHTML = '<tr><td colspan="6">Loading fashion items... ✨</td></tr>';
+            try {
+                const response = await fetch(`${API_URL}/products?limit=1000`);
+                const result = await response.json();
+                const products = result.data.products;
+
+                tableBody.innerHTML = products.map(p => `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <img src="${p.images[0]}" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+                                <div>
+                                    <div style="font-weight: 600;">${p.name}</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">ID: ${p._id.slice(-6)}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${p.category}</td>
+                        <td>₹${p.price.toLocaleString('en-IN')}</td>
+                        <td>
+                            <span style="color: ${p.stock < 10 ? 'var(--accent-pink)' : 'inherit'}; font-weight: ${p.stock < 10 ? '700' : '400'}">
+                                ${p.stock}
+                            </span>
+                        </td>
+                        <td>${p.warehouseLocation || 'WH-A1'}</td>
+                        <td>
+                            <button onclick="editProduct('${p._id}')" style="background: none; border: none; cursor: pointer;">✏️</button>
+                            <button onclick="deleteProduct('${p._id}')" style="background: none; border: none; cursor: pointer;">🗑️</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tableBody.innerHTML = '<tr><td colspan="6">Error loading products.</td></tr>';
+            }
+        }
+
+        async function loadOrders() {
+            const tableBody = document.getElementById('orders-table-body');
+            tableBody.innerHTML = '<tr><td colspan="6">Fetching orders... 🛍️</td></tr>';
+            try {
+                const response = await fetch(`${API_URL}/orders/admin/all`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                const orders = result.data.orders;
+
+                tableBody.innerHTML = orders.map(o => `
+                    <tr>
+                        <td>${o.orderNumber}</td>
+                        <td>${o.user ? o.user.name : 'Unknown User'}</td>
+                        <td><span class="status-pill" style="background: var(--lavender);">${o.orderStatus}</span></td>
+                        <td>₹${(o.total || 0).toLocaleString('en-IN')}</td>
+                        <td>${o.paymentMethod}</td>
+                        <td>
+                            <select onchange="updateOrderStatus('${o._id}', this.value)" style="padding: 0.25rem; border-radius: 8px;">
+                                <option value="">Action</option>
+                                <option value="Confirmed">Confirm</option>
+                                <option value="Packed">Packed</option>
+                                <option value="Shipped">Ship</option>
+                                <option value="Delivered">Deliver</option>
+                                <option value="Cancelled">Cancel</option>
+                            </select>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tableBody.innerHTML = '<tr><td colspan="6">Error loading orders.</td></tr>';
+            }
+        }
+
+        // Product CRUD Logic
+        function openProductModal(p = null) {
+            const modal = document.getElementById('product-modal');
+            const form = document.getElementById('product-form');
+            const title = document.getElementById('modal-title');
+
+            modal.style.display = 'flex';
+            if (p) {
+                title.innerText = 'Edit Product';
+                document.getElementById('edit-id').value = p._id;
+                document.getElementById('p-name').value = p.name;
+                document.getElementById('p-category').value = p.category;
+                document.getElementById('p-subcategory').value = p.subcategory;
+                document.getElementById('p-price').value = p.price;
+                document.getElementById('p-stock').value = p.stock;
+                document.getElementById('p-description').value = p.description;
+                document.getElementById('p-image').value = p.images[0];
+                document.getElementById('p-warehouse').value = p.warehouseLocation || 'WH-A1';
+                document.getElementById('p-active').checked = p.isActive !== false;
+                document.getElementById('p-chatbot').checked = p.chatbotVisible !== false;
+            } else {
+                title.innerText = 'Add New Product';
+                form.reset();
+                document.getElementById('edit-id').value = '';
+            }
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+
+        document.getElementById('product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            const productData = {
+                name: document.getElementById('p-name').value,
+                category: document.getElementById('p-category').value,
+                subcategory: document.getElementById('p-subcategory').value,
+                price: parseFloat(document.getElementById('p-price').value),
+                stock: parseInt(document.getElementById('p-stock').value),
+                description: document.getElementById('p-description').value,
+                images: [document.getElementById('p-image').value],
+                warehouseLocation: document.getElementById('p-warehouse').value,
+                isActive: document.getElementById('p-active').checked,
+                chatbotVisible: document.getElementById('p-chatbot').checked,
+                sizes: ['S', 'M', 'L', 'XL'], // Defaults
+                colors: ['Original']
+            };
+
+            const url = editId ? `${API_URL}/products/${editId}` : `${API_URL}/products`;
+            const method = editId ? 'PUT' : 'POST';
+
+            try {
+                const response = await fetch(url, {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(productData)
+                });
+                const result = await response.json();
+                if (result.success) {
+                    closeProductModal();
+                    loadProducts();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                alert('Save failed.');
+            }
+        });
+
+        async function editProduct(id) {
+            try {
+                const response = await fetch(`${API_URL}/products/${id}`);
+                const result = await response.json();
+                openProductModal(result.data.product);
+            } catch (err) { alert('Fetch failed.'); }
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('Are you sure bestie? 💔')) return;
+            try {
+                const response = await fetch(`${API_URL}/products/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                if (result.success) loadProducts();
+            } catch (err) { alert('Delete failed.'); }
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            if (!status) return;
+            try {
+                const response = await fetch(`${API_URL}/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ orderStatus: status })
+                });
+                const result = await response.json();
+                if (result.success) loadOrders();
+            } catch (error) {
+                alert('Failed to update status.');
+            }
+        }
+
+        async function loadCustomers() {
+            const tableBody = document.getElementById('customers-table-body');
+            tableBody.innerHTML = '<tr><td colspan="5">Loading VIPs... 👥</td></tr>';
+            try {
+                const response = await fetch(`${API_URL}/auth/users`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                const users = result.data.users;
+
+                tableBody.innerHTML = users.map(u => `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 30px; height: 30px; background: var(--lavender); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;">${u.name.charAt(0)}</div>
+                                <span>${u.name}</span>
+                            </div>
+                        </td>
+                        <td>${u.email}</td>
+                        <td><span class="status-pill" style="background: var(--cream);">${u.role}</span></td>
+                        <td>
+                            <span class="status-pill" style="background: ${u.isBlocked ? 'var(--blush)' : 'var(--mint)'}; color: ${u.isBlocked ? 'var(--accent-pink)' : '#2D5A4A'}">
+                                ${u.isBlocked ? 'Blocked' : 'Active'}
+                            </span>
+                        </td>
+                        <td>
+                            <button onclick="toggleBlockUser('${u._id}')" class="btn-view" style="font-size: 0.75rem;">
+                                ${u.isBlocked ? 'Unblock' : 'Block'}
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tableBody.innerHTML = '<tr><td colspan="5">Error loading customers.</td></tr>';
+            }
+        }
+
+        async function toggleBlockUser(id) {
+            try {
+                const response = await fetch(`${API_URL}/auth/users/${id}/block`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                if (result.success) loadCustomers();
+            } catch (error) {
+                alert('Action failed.');
+            }
+        }
+
+        async function loadChatSessions() {
+            const container = document.getElementById('chats-container');
+            container.innerHTML = '<p>Loading sessions... ✨</p>';
+            try {
+                const response = await fetch(`${API_URL}/ai/sessions`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                const sessions = result.data.sessions;
+
+                if (sessions.length === 0) {
+                    container.innerHTML = '<p>No active style sessions yet. 🌸</p>';
+                    return;
+                }
+
+                container.innerHTML = sessions.map(s => `
+                    <div class="chat-card">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 1rem;">
+                            <strong>Customer: ${s.user ? s.user.name : 'Guest'}</strong>
+                            <span>${new Date(s.updatedAt).toLocaleString()}</span>
+                        </div>
+                        <div style="max-height: 150px; overflow-y: auto;">
+                            ${s.messages.map(m => `
+                                <div class="chat-item">
+                                    <span class="${m.role === 'user' ? 'user-msg' : 'ai-msg'}">${m.role === 'user' ? '👤 Customer' : '✨ Stella'}:</span>
+                                    ${m.content}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--lavender);">
+                            <small>Recommended: ${s.productRecommendations.length} items</small>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                container.innerHTML = '<p>Error loading conversations.</p>';
+            }
+        }
+        async function loadSystemConfig() {
+            try {
+                const response = await fetch(`${API_URL}/system/config`);
+                const result = await response.json();
+                if (result.success) {
+                    const config = result.data.config;
+                    document.getElementById('sys-maintenance').checked = config.maintenanceMode;
+                    document.getElementById('sys-checkout').checked = config.checkoutEnabled;
+                }
+            } catch (err) { console.error('Config load failed.'); }
+        }
+
+        async function saveSystemConfig() {
+            const config = {
+                maintenanceMode: document.getElementById('sys-maintenance').checked,
+                checkoutEnabled: document.getElementById('sys-checkout').checked
+            };
+            try {
+                const response = await fetch(`${API_URL}/system/config`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(config)
+                });
+                const result = await response.json();
+                if (result.success) {
+                    alert('System configuration updated! ⚙️');
+                }
+            } catch (err) { alert('Save failed.'); }
+        }
+
+        // Support Tickets Functions
+        async function loadSupportTickets() {
+            const tableBody = document.getElementById('support-table-body');
+            tableBody.innerHTML = '<tr><td colspan="7">Loading support tickets... 🎫</td></tr>';
+
+            try {
+                const response = await fetch(`${API_URL}/support/admin/all`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    const tickets = result.data.tickets;
+                    const stats = result.data.stats;
+
+                    // Update stats
+                    document.getElementById('stat-open').innerText = stats.open;
+                    document.getElementById('stat-progress').innerText = stats.inProgress;
+                    document.getElementById('stat-resolved').innerText = stats.resolved;
+
+                    if (tickets.length === 0) {
+                        tableBody.innerHTML = '<tr><td colspan="7">No support tickets yet. 🌸</td></tr>';
+                        return;
+                    }
+
+                    tableBody.innerHTML = tickets.map(t => `
+                        <tr>
+                            <td>${t.ticketNumber}</td>
+                            <td>${t.user ? t.user.name : 'Unknown'}</td>
+                            <td>${t.category}</td>
+                            <td title="${t.message}">${t.subject.substring(0, 30)}${t.subject.length > 30 ? '...' : ''}</td>
+                            <td>
+                                <span style="padding: 0.25rem 0.5rem; border-radius: 8px; font-size: 0.75rem; 
+                                    background: ${t.priority === 'Urgent' ? '#F8D7DA' : t.priority === 'High' ? '#FFF3CD' : 'var(--cream)'}; 
+                                    color: ${t.priority === 'Urgent' ? '#721C24' : t.priority === 'High' ? '#856404' : 'var(--text-secondary)'};">
+                                    ${t.priority}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="status-pill" style="background: ${getStatusColor(t.status).bg}; color: ${getStatusColor(t.status).text};">
+                                    ${t.status}
+                                </span>
+                            </td>
+                            <td>
+                                <select onchange="updateTicketStatus('${t._id}', this.value)" style="padding: 0.25rem; border-radius: 8px; font-size: 0.75rem;">
+                                    <option value="">Update...</option>
+                                    <option value="Open">Open</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Resolved">Resolved</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                                <button onclick="respondToTicket('${t._id}', '${t.subject}')" style="background: none; border: none; cursor: pointer; margin-left: 0.25rem;" title="Respond">💬</button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                tableBody.innerHTML = '<tr><td colspan="7">Error loading tickets.</td></tr>';
+                console.error('Error:', error);
+            }
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'Open': { bg: 'var(--blush)', text: 'var(--accent-pink)' },
+                'In Progress': { bg: '#FFF3CD', text: '#856404' },
+                'Resolved': { bg: 'var(--mint)', text: '#155724' },
+                'Closed': { bg: '#E2E3E5', text: '#383D41' }
+            };
+            return colors[status] || colors['Open'];
+        }
+
+        async function updateTicketStatus(ticketId, status) {
+            if (!status) return;
+            try {
+                const response = await fetch(`${API_URL}/support/${ticketId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    loadSupportTickets();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                alert('Failed to update status.');
+            }
+        }
+
+        async function respondToTicket(ticketId, subject) {
+            const response = prompt(`Response to ticket "${subject}":`);
+            if (!response) return;
+
+            try {
+                const res = await fetch(`${API_URL}/support/${ticketId}/respond`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ response })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    alert('Response sent! 💌');
+                    loadSupportTickets();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                alert('Failed to send response.');
+            }
+        }
+    </script>
+</body>
+
+</html>

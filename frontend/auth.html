@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChicAI | Join the Style Revolution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --lavender: #E8D5F2;
+            --lavender-dark: #C9A8E0;
+            --blush: #FFE4EC;
+            --blush-dark: #FFB8D1;
+            --cream: #FFF9F0;
+            --text-primary: #2D2A4A;
+            --text-secondary: #6B6587;
+            --accent-purple: #9B7BCC;
+            --accent-pink: #F78FB3;
+            --button-gradient: linear-gradient(135deg, #C9A8E0 0%, #FFB8D1 100%);
+            --radius-lg: 24px;
+            --shadow-soft: 0 4px 20px rgba(155, 123, 204, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #E8D5F2 0%, #FFE4EC 100%);
+        }
+
+        .auth-container {
+            background: white;
+            width: 450px;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '✨';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--button-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--lavender);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--accent-purple);
+        }
+
+        .btn-auth {
+            width: 100%;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(247, 143, 179, 0.4);
+        }
+
+        .toggle-auth {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .toggle-auth span {
+            color: var(--accent-purple);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #ff4d4d;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .back-link {
+            margin-top: 1rem;
+            display: block;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="logo">ChicAI</div>
+        <h2 id="auth-title">Welcome Back, Glam! 💖</h2>
+
+        <!-- Login Form -->
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="login-email" placeholder="example@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+            <div id="login-error" class="error-message">Invalid email or password</div>
+            <button type="submit" class="btn-auth">Sign In ✨</button>
+        </form>
+
+        <!-- Signup Form (Hidden by default) -->
+        <form id="signup-form" style="display: none;">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signup-name" placeholder="Glamour Queen" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="signup-email" placeholder="example@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signup-password" placeholder="••••••••" required>
+            </div>
+            <div id="signup-error" class="error-message">Error creating account</div>
+            <button type="submit" class="btn-auth">Join the Club 🌸</button>
+        </form>
+
+        <!-- Forgot Password Form (Hidden by default) -->
+        <form id="forgot-form" style="display: none;">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="forgot-email" placeholder="example@gmail.com" required>
+            </div>
+            <div id="forgot-error" class="error-message">Error sending reset link</div>
+            <div id="forgot-success" class="error-message" style="color: #4CAF50;">Reset link sent! Check your email 💌
+            </div>
+            <button type="submit" class="btn-auth">Send Reset Link 💌</button>
+        </form>
+
+        <!-- Reset Password Form (Hidden by default) -->
+        <form id="reset-form" style="display: none;">
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="reset-password" placeholder="••••••••" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="reset-confirm" placeholder="••••••••" required minlength="6">
+            </div>
+            <div id="reset-error" class="error-message">Error resetting password</div>
+            <button type="submit" class="btn-auth">Reset Password ✨</button>
+        </form>
+
+        <div class="toggle-auth" id="toggle-text">
+            New here? <span onclick="toggleAuth()">Create an account</span>
+        </div>
+
+        <div id="forgot-link" style="margin-top: 0.75rem;">
+            <span onclick="showForgotPassword()"
+                style="color: var(--accent-purple); font-size: 0.85rem; cursor: pointer;">Forgot Password?</span>
+        </div>
+
+        <a href="/" class="back-link">← Back to Store</a>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api/auth';
+        let isLogin = true;
+
+        function toggleAuth() {
+            isLogin = !isLogin;
+            const title = document.getElementById('auth-title');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const toggleText = document.getElementById('toggle-text');
+
+            if (isLogin) {
+                title.innerText = "Welcome Back, Glam! 💖";
+                loginForm.style.display = "block";
+                signupForm.style.display = "none";
+                toggleText.innerHTML = 'New here? <span onclick="toggleAuth()">Create an account</span>';
+            } else {
+                title.innerText = "Join the Style Club! 🌸";
+                loginForm.style.display = "none";
+                signupForm.style.display = "block";
+                toggleText.innerHTML = 'Already a member? <span onclick="toggleAuth()">Sign in</span>';
+            }
+        }
+
+        // Handle Login
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const errorEl = document.getElementById('login-error');
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+                // Handle MERN backend response format (data is nested)
+                const data = result.data || result;
+
+                if (result.success) {
+                    const user = data.user;
+                    localStorage.setItem('chicai-token', data.token);
+                    localStorage.setItem('chicai-user', JSON.stringify({
+                        id: user.id || user._id,
+                        name: user.name,
+                        email: user.email,
+                        role: user.role,
+                        isAdmin: user.role === 'admin'
+                    }));
+
+                    // Admin redirect
+                    if (user.role === 'admin') {
+                        window.location.href = '/admin.html';
+                        return;
+                    }
+
+                    // Regular user redirect
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const redirect = urlParams.get('redirect') || '/';
+                    window.location.href = redirect;
+                } else {
+                    errorEl.innerText = result.message || "Invalid credentials";
+                    errorEl.style.display = "block";
+                }
+            } catch (err) {
+                errorEl.innerText = "Server error. Try again later.";
+                errorEl.style.display = "block";
+            }
+        });
+
+        // Handle Signup
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const errorEl = document.getElementById('signup-error');
+
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const result = await response.json();
+                // Handle MERN backend response format (data is nested)
+                const data = result.data || result;
+
+                if (result.success) {
+                    const user = data.user;
+                    localStorage.setItem('chicai-token', data.token);
+                    localStorage.setItem('chicai-user', JSON.stringify({
+                        id: user.id || user._id,
+                        name: user.name,
+                        email: user.email,
+                        role: user.role,
+                        isAdmin: user.role === 'admin'
+                    }));
+
+                    // Admin redirect
+                    if (user.role === 'admin') {
+                        window.location.href = '/admin.html';
+                        return;
+                    }
+
+                    // Redirect to home after signup
+                    window.location.href = '/';
+                } else {
+                    errorEl.innerText = result.message || "Signup failed";
+                    errorEl.style.display = "block";
+                }
+            } catch (err) {
+                errorEl.innerText = "Server error. Try again later.";
+                errorEl.style.display = "block";
+            }
+        });
+
+        // Show Forgot Password Form
+        function showForgotPassword() {
+            document.getElementById('auth-title').innerText = "Reset Password 🔐";
+            document.getElementById('login-form').style.display = "none";
+            document.getElementById('signup-form').style.display = "none";
+            document.getElementById('forgot-form').style.display = "block";
+            document.getElementById('reset-form').style.display = "none";
+            document.getElementById('toggle-text').innerHTML = 'Remember your password? <span onclick="backToLogin()">Sign in</span>';
+            document.getElementById('forgot-link').style.display = "none";
+        }
+
+        function backToLogin() {
+            document.getElementById('auth-title').innerText = "Welcome Back, Glam! 💖";
+            document.getElementById('login-form').style.display = "block";
+            document.getElementById('signup-form').style.display = "none";
+            document.getElementById('forgot-form').style.display = "none";
+            document.getElementById('reset-form').style.display = "none";
+            document.getElementById('toggle-text').innerHTML = 'New here? <span onclick="toggleAuth()">Create an account</span>';
+            document.getElementById('forgot-link').style.display = "block";
+            isLogin = true;
+        }
+
+        // Handle Forgot Password
+        document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('forgot-email').value;
+            const errorEl = document.getElementById('forgot-error');
+            const successEl = document.getElementById('forgot-success');
+
+            errorEl.style.display = "none";
+            successEl.style.display = "none";
+
+            try {
+                const response = await fetch(`${API_URL}/forgot-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    successEl.innerText = `Reset link sent! Token: ${result.data.resetToken.substring(0, 8)}... (Demo mode - check console)`;
+                    successEl.style.display = "block";
+                    console.log('Reset Token (Demo):', result.data.resetToken);
+
+                    // Store token for demo purposes
+                    localStorage.setItem('reset-token', result.data.resetToken);
+
+                    // Auto-show reset form after 2 seconds
+                    setTimeout(() => {
+                        showResetForm(result.data.resetToken);
+                    }, 2000);
+                } else {
+                    errorEl.innerText = result.message || "Error sending reset link";
+                    errorEl.style.display = "block";
+                }
+            } catch (err) {
+                errorEl.innerText = "Server error. Try again later.";
+                errorEl.style.display = "block";
+            }
+        });
+
+        // Show Reset Form
+        function showResetForm(token) {
+            document.getElementById('auth-title').innerText = "Create New Password 🔑";
+            document.getElementById('login-form').style.display = "none";
+            document.getElementById('signup-form').style.display = "none";
+            document.getElementById('forgot-form').style.display = "none";
+            document.getElementById('reset-form').style.display = "block";
+            document.getElementById('reset-form').dataset.token = token;
+            document.getElementById('toggle-text').innerHTML = 'Remember your password? <span onclick="backToLogin()">Sign in</span>';
+        }
+
+        // Handle Reset Password
+        document.getElementById('reset-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('reset-password').value;
+            const confirm = document.getElementById('reset-confirm').value;
+            const errorEl = document.getElementById('reset-error');
+            const token = document.getElementById('reset-form').dataset.token || localStorage.getItem('reset-token');
+
+            if (password !== confirm) {
+                errorEl.innerText = "Passwords don't match!";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/reset-password/${token}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    localStorage.removeItem('reset-token');
+                    localStorage.setItem('chicai-token', result.data.token);
+                    localStorage.setItem('chicai-user', JSON.stringify({
+                        id: result.data.user.id,
+                        name: result.data.user.name,
+                        email: result.data.user.email,
+                        role: result.data.user.role,
+                        isAdmin: result.data.user.role === 'admin'
+                    }));
+                    alert('Password reset successful! 🎉');
+                    window.location.href = '/';
+                } else {
+                    errorEl.innerText = result.message || "Error resetting password";
+                    errorEl.style.display = "block";
+                }
+            } catch (err) {
+                errorEl.innerText = "Server error. Try again later.";
+                errorEl.style.display = "block";
+            }
+        });
+
+        // Check for reset token in URL on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const resetToken = urlParams.get('reset');
+            if (resetToken) {
+                showResetForm(resetToken);
+            }
+        });
+    </script>
+</body>
+
+</html>

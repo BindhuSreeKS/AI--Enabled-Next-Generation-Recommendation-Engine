@@ -1,0 +1,1332 @@
+[
+    {
+        "id": "cloth_001",
+        "name": "Classic White Cotton T-Shirt",
+        "description": "Premium 100% organic cotton t-shirt with perfect fit and superior comfort",
+        "price": 1499,
+        "category": "Men's",
+        "subcategory": "T-Shirts",
+        "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+        "rating": 4.8,
+        "reviews": 2847,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "White",
+            "Black",
+            "Navy",
+            "Gray"
+        ],
+        "inStock": true,
+        "tags": [
+            "casual",
+            "basics",
+            "cotton",
+            "bestseller"
+        ]
+    },
+    {
+        "id": "cloth_002",
+        "name": "Slim Fit Dark Denim Jeans",
+        "description": "Modern slim fit jeans with stretch fabric for ultimate comfort",
+        "price": 3999,
+        "category": "Men's",
+        "subcategory": "Jeans",
+        "image": "https://images.unsplash.com/photo-1542272454315-7f6d81556e41?w=400",
+        "rating": 4.7,
+        "reviews": 1923,
+        "sizes": [
+            "28",
+            "30",
+            "32",
+            "34",
+            "36",
+            "38"
+        ],
+        "colors": [
+            "Dark Blue",
+            "Black",
+            "Light Blue"
+        ],
+        "inStock": true,
+        "tags": [
+            "denim",
+            "casual",
+            "slim-fit"
+        ]
+    },
+    {
+        "id": "cloth_003",
+        "name": "Floral Summer Dress",
+        "description": "Lightweight floral print dress perfect for summer occasions",
+        "price": 2999,
+        "category": "Women's",
+        "subcategory": "Dresses",
+        "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400",
+        "rating": 4.9,
+        "reviews": 3156,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Floral Pink",
+            "Floral Blue",
+            "Floral Yellow"
+        ],
+        "inStock": true,
+        "tags": [
+            "summer",
+            "floral",
+            "dress",
+            "trending"
+        ]
+    },
+    {
+        "id": "cloth_004",
+        "name": "Leather Crossbody Bag",
+        "description": "Genuine leather crossbody bag with adjustable strap",
+        "price": 5499,
+        "category": "Accessories",
+        "subcategory": "Bags",
+        "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400",
+        "rating": 4.6,
+        "reviews": 892,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Brown",
+            "Black",
+            "Tan"
+        ],
+        "inStock": true,
+        "tags": [
+            "leather",
+            "bag",
+            "accessories",
+            "premium"
+        ]
+    },
+    {
+        "id": "cloth_005",
+        "name": "High-Performance Running Shoes",
+        "description": "Lightweight running shoes with advanced cushioning technology",
+        "price": 6999,
+        "category": "Footwear",
+        "subcategory": "Athletic",
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+        "rating": 4.9,
+        "reviews": 4521,
+        "sizes": [
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+        ],
+        "colors": [
+            "Black/White",
+            "Blue/Orange",
+            "Gray/Neon"
+        ],
+        "inStock": true,
+        "tags": [
+            "running",
+            "athletic",
+            "performance",
+            "bestseller"
+        ]
+    },
+    {
+        "id": "cloth_006",
+        "name": "Wool Blend Blazer",
+        "description": "Tailored wool blend blazer for professional and formal occasions",
+        "price": 8999,
+        "category": "Men's",
+        "subcategory": "Blazers",
+        "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400",
+        "rating": 4.7,
+        "reviews": 1234,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "Navy",
+            "Charcoal",
+            "Black"
+        ],
+        "inStock": true,
+        "tags": [
+            "formal",
+            "blazer",
+            "wool",
+            "professional"
+        ]
+    },
+    {
+        "id": "cloth_007",
+        "name": "High-Waisted Yoga Leggings",
+        "description": "Moisture-wicking yoga leggings with four-way stretch",
+        "price": 2499,
+        "category": "Women's",
+        "subcategory": "Activewear",
+        "image": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400",
+        "rating": 4.8,
+        "reviews": 5678,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "Burgundy",
+            "Forest Green"
+        ],
+        "inStock": true,
+        "tags": [
+            "yoga",
+            "activewear",
+            "leggings",
+            "bestseller"
+        ]
+    },
+    {
+        "id": "cloth_008",
+        "name": "Aviator Sunglasses",
+        "description": "Classic aviator sunglasses with UV400 protection",
+        "price": 1999,
+        "category": "Accessories",
+        "subcategory": "Sunglasses",
+        "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400",
+        "rating": 4.5,
+        "reviews": 2341,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Gold/Black",
+            "Silver/Gray",
+            "Matte Black"
+        ],
+        "inStock": true,
+        "tags": [
+            "sunglasses",
+            "uv-protection",
+            "classic"
+        ]
+    },
+    {
+        "id": "cloth_009",
+        "name": "Casual Button-Down Shirt",
+        "description": "Breathable cotton button-down shirt in various patterns",
+        "price": 2299,
+        "category": "Men's",
+        "subcategory": "Shirts",
+        "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400",
+        "rating": 4.6,
+        "reviews": 1567,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "White",
+            "Light Blue",
+            "Checkered",
+            "Striped"
+        ],
+        "inStock": true,
+        "tags": [
+            "shirt",
+            "casual",
+            "cotton",
+            "button-down"
+        ]
+    },
+    {
+        "id": "cloth_010",
+        "name": "Knit Sweater Cardigan",
+        "description": "Cozy knit cardigan perfect for layering",
+        "price": 3499,
+        "category": "Women's",
+        "subcategory": "Sweaters",
+        "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400",
+        "rating": 4.7,
+        "reviews": 987,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Beige",
+            "Gray",
+            "Burgundy",
+            "Navy"
+        ],
+        "inStock": true,
+        "tags": [
+            "cardigan",
+            "sweater",
+            "knit",
+            "cozy"
+        ]
+    },
+    {
+        "id": "cloth_011",
+        "name": "Canvas Sneakers",
+        "description": "Classic canvas sneakers for everyday casual wear",
+        "price": 2799,
+        "category": "Footwear",
+        "subcategory": "Casual",
+        "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400",
+        "rating": 4.6,
+        "reviews": 3421,
+        "sizes": [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+        ],
+        "colors": [
+            "White",
+            "Black",
+            "Navy",
+            "Red"
+        ],
+        "inStock": true,
+        "tags": [
+            "sneakers",
+            "casual",
+            "canvas",
+            "classic"
+        ]
+    },
+    {
+        "id": "cloth_012",
+        "name": "Leather Belt",
+        "description": "Genuine leather belt with classic buckle",
+        "price": 1799,
+        "category": "Accessories",
+        "subcategory": "Belts",
+        "image": "https://images.unsplash.com/photo-1624222247344-550fb60583dd?w=400",
+        "rating": 4.5,
+        "reviews": 876,
+        "sizes": [
+            "32",
+            "34",
+            "36",
+            "38",
+            "40"
+        ],
+        "colors": [
+            "Brown",
+            "Black",
+            "Tan"
+        ],
+        "inStock": true,
+        "tags": [
+            "belt",
+            "leather",
+            "accessories"
+        ]
+    },
+    {
+        "id": "cloth_013",
+        "name": "Denim Jacket",
+        "description": "Classic denim jacket with vintage wash",
+        "price": 4999,
+        "category": "Women's",
+        "subcategory": "Jackets",
+        "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400",
+        "rating": 4.8,
+        "reviews": 2134,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Light Blue",
+            "Dark Blue",
+            "Black"
+        ],
+        "inStock": true,
+        "tags": [
+            "denim",
+            "jacket",
+            "vintage",
+            "trending"
+        ]
+    },
+    {
+        "id": "cloth_014",
+        "name": "Graphic Print Hoodie",
+        "description": "Comfortable cotton hoodie with trendy graphic print",
+        "price": 2999,
+        "category": "Men's",
+        "subcategory": "Hoodies",
+        "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400",
+        "rating": 4.7,
+        "reviews": 1892,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "Black",
+            "Gray",
+            "Navy",
+            "Olive"
+        ],
+        "inStock": true,
+        "tags": [
+            "hoodie",
+            "graphic",
+            "casual",
+            "streetwear"
+        ]
+    },
+    {
+        "id": "cloth_015",
+        "name": "Pleated Midi Skirt",
+        "description": "Elegant pleated midi skirt for versatile styling",
+        "price": 2799,
+        "category": "Women's",
+        "subcategory": "Skirts",
+        "image": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400",
+        "rating": 4.6,
+        "reviews": 1456,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "Beige",
+            "Burgundy"
+        ],
+        "inStock": true,
+        "tags": [
+            "skirt",
+            "pleated",
+            "midi",
+            "elegant"
+        ]
+    },
+    {
+        "id": "cloth_016",
+        "name": "Sports Compression Shorts",
+        "description": "High-performance compression shorts for training",
+        "price": 1999,
+        "category": "Men's",
+        "subcategory": "Activewear",
+        "image": "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400",
+        "rating": 4.5,
+        "reviews": 2341,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "Gray"
+        ],
+        "inStock": true,
+        "tags": [
+            "compression",
+            "activewear",
+            "sports",
+            "training"
+        ]
+    },
+    {
+        "id": "cloth_017",
+        "name": "Silk Scarf",
+        "description": "Luxurious silk scarf with artistic print",
+        "price": 2499,
+        "category": "Accessories",
+        "subcategory": "Scarves",
+        "image": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=400",
+        "rating": 4.9,
+        "reviews": 567,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Floral",
+            "Abstract",
+            "Geometric"
+        ],
+        "inStock": true,
+        "tags": [
+            "scarf",
+            "silk",
+            "luxury",
+            "accessories"
+        ]
+    },
+    {
+        "id": "cloth_018",
+        "name": "Chino Pants",
+        "description": "Slim-fit chino pants in versatile colors",
+        "price": 3299,
+        "category": "Men's",
+        "subcategory": "Pants",
+        "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400",
+        "rating": 4.7,
+        "reviews": 1678,
+        "sizes": [
+            "28",
+            "30",
+            "32",
+            "34",
+            "36",
+            "38"
+        ],
+        "colors": [
+            "Khaki",
+            "Navy",
+            "Black",
+            "Olive"
+        ],
+        "inStock": true,
+        "tags": [
+            "chinos",
+            "pants",
+            "casual",
+            "versatile"
+        ]
+    },
+    {
+        "id": "cloth_019",
+        "name": "Wrap Dress",
+        "description": "Flattering wrap dress with adjustable tie",
+        "price": 3999,
+        "category": "Women's",
+        "subcategory": "Dresses",
+        "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
+        "rating": 4.8,
+        "reviews": 2234,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Red",
+            "Black",
+            "Navy",
+            "Floral"
+        ],
+        "inStock": true,
+        "tags": [
+            "dress",
+            "wrap",
+            "elegant",
+            "versatile"
+        ]
+    },
+    {
+        "id": "cloth_020",
+        "name": "Leather Sneakers",
+        "description": "Premium leather sneakers with minimalist design",
+        "price": 7999,
+        "category": "Footwear",
+        "subcategory": "Casual",
+        "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400",
+        "rating": 4.9,
+        "reviews": 3567,
+        "sizes": [
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+        ],
+        "colors": [
+            "White",
+            "Black",
+            "Navy"
+        ],
+        "inStock": true,
+        "tags": [
+            "sneakers",
+            "leather",
+            "premium",
+            "minimalist"
+        ]
+    },
+    {
+        "id": "cloth_021",
+        "name": "Wool Beanie",
+        "description": "Warm wool beanie for cold weather",
+        "price": 999,
+        "category": "Accessories",
+        "subcategory": "Hats",
+        "image": "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=400",
+        "rating": 4.6,
+        "reviews": 1234,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Black",
+            "Gray",
+            "Navy",
+            "Burgundy"
+        ],
+        "inStock": true,
+        "tags": [
+            "beanie",
+            "winter",
+            "wool",
+            "accessories"
+        ]
+    },
+    {
+        "id": "cloth_022",
+        "name": "Linen Summer Shirt",
+        "description": "Breathable linen shirt perfect for summer",
+        "price": 2799,
+        "category": "Men's",
+        "subcategory": "Shirts",
+        "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400",
+        "rating": 4.5,
+        "reviews": 892,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "White",
+            "Light Blue",
+            "Beige",
+            "Pink"
+        ],
+        "inStock": true,
+        "tags": [
+            "linen",
+            "summer",
+            "shirt",
+            "breathable"
+        ]
+    },
+    {
+        "id": "cloth_023",
+        "name": "Sports Bra",
+        "description": "High-support sports bra for intense workouts",
+        "price": 1799,
+        "category": "Women's",
+        "subcategory": "Activewear",
+        "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400",
+        "rating": 4.7,
+        "reviews": 3421,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Black",
+            "Gray",
+            "Navy",
+            "Pink"
+        ],
+        "inStock": true,
+        "tags": [
+            "sports-bra",
+            "activewear",
+            "workout",
+            "support"
+        ]
+    },
+    {
+        "id": "cloth_024",
+        "name": "Crossbody Phone Bag",
+        "description": "Compact crossbody bag perfect for phone and essentials",
+        "price": 1499,
+        "category": "Accessories",
+        "subcategory": "Bags",
+        "image": "https://images.unsplash.com/photo-1564422167509-4f7fbca7314a?w=400",
+        "rating": 4.6,
+        "reviews": 2156,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Black",
+            "Brown",
+            "Pink",
+            "Beige"
+        ],
+        "inStock": true,
+        "tags": [
+            "bag",
+            "crossbody",
+            "phone",
+            "compact"
+        ]
+    },
+    {
+        "id": "cloth_025",
+        "name": "Cargo Shorts",
+        "description": "Utility cargo shorts with multiple pockets",
+        "price": 2499,
+        "category": "Men's",
+        "subcategory": "Shorts",
+        "image": "https://images.unsplash.com/photo-1591195890315-b7dd3d6a971d?w=400",
+        "rating": 4.4,
+        "reviews": 1567,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "Khaki",
+            "Olive",
+            "Black",
+            "Gray"
+        ],
+        "inStock": true,
+        "tags": [
+            "shorts",
+            "cargo",
+            "utility",
+            "summer"
+        ]
+    },
+    {
+        "id": "cloth_026",
+        "name": "Maxi Dress",
+        "description": "Flowing maxi dress with elegant draping",
+        "price": 4499,
+        "category": "Women's",
+        "subcategory": "Dresses",
+        "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=400",
+        "rating": 4.8,
+        "reviews": 1892,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "Burgundy",
+            "Floral"
+        ],
+        "inStock": true,
+        "tags": [
+            "maxi",
+            "dress",
+            "elegant",
+            "flowing"
+        ]
+    },
+    {
+        "id": "cloth_027",
+        "name": "Hiking Boots",
+        "description": "Waterproof hiking boots with ankle support",
+        "price": 8499,
+        "category": "Footwear",
+        "subcategory": "Outdoor",
+        "image": "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400",
+        "rating": 4.9,
+        "reviews": 2567,
+        "sizes": [
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+        ],
+        "colors": [
+            "Brown",
+            "Black",
+            "Gray"
+        ],
+        "inStock": true,
+        "tags": [
+            "boots",
+            "hiking",
+            "outdoor",
+            "waterproof"
+        ]
+    },
+    {
+        "id": "cloth_028",
+        "name": "Watch with Leather Band",
+        "description": "Classic watch with genuine leather band",
+        "price": 5999,
+        "category": "Accessories",
+        "subcategory": "Watches",
+        "image": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400",
+        "rating": 4.7,
+        "reviews": 1789,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Brown/Gold",
+            "Black/Silver",
+            "Tan/Rose Gold"
+        ],
+        "inStock": true,
+        "tags": [
+            "watch",
+            "leather",
+            "classic",
+            "accessories"
+        ]
+    },
+    {
+        "id": "cloth_029",
+        "name": "Polo Shirt",
+        "description": "Classic polo shirt in pique cotton",
+        "price": 1999,
+        "category": "Men's",
+        "subcategory": "Shirts",
+        "image": "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=400",
+        "rating": 4.6,
+        "reviews": 2341,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "Navy",
+            "White",
+            "Black",
+            "Red"
+        ],
+        "inStock": true,
+        "tags": [
+            "polo",
+            "shirt",
+            "cotton",
+            "classic"
+        ]
+    },
+    {
+        "id": "cloth_030",
+        "name": "Blazer Dress",
+        "description": "Sophisticated blazer-style dress",
+        "price": 5499,
+        "category": "Women's",
+        "subcategory": "Dresses",
+        "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400",
+        "rating": 4.8,
+        "reviews": 1456,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "White"
+        ],
+        "inStock": true,
+        "tags": [
+            "blazer",
+            "dress",
+            "sophisticated",
+            "professional"
+        ]
+    },
+    {
+        "id": "cloth_031",
+        "name": "Slip-On Loafers",
+        "description": "Comfortable leather slip-on loafers",
+        "price": 4999,
+        "category": "Footwear",
+        "subcategory": "Formal",
+        "image": "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=400",
+        "rating": 4.5,
+        "reviews": 987,
+        "sizes": [
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+        ],
+        "colors": [
+            "Brown",
+            "Black",
+            "Tan"
+        ],
+        "inStock": true,
+        "tags": [
+            "loafers",
+            "slip-on",
+            "leather",
+            "formal"
+        ]
+    },
+    {
+        "id": "cloth_032",
+        "name": "Baseball Cap",
+        "description": "Adjustable baseball cap with embroidered logo",
+        "price": 899,
+        "category": "Accessories",
+        "subcategory": "Hats",
+        "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400",
+        "rating": 4.4,
+        "reviews": 3421,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "White",
+            "Gray"
+        ],
+        "inStock": true,
+        "tags": [
+            "cap",
+            "baseball",
+            "casual",
+            "accessories"
+        ]
+    },
+    {
+        "id": "cloth_033",
+        "name": "Track Pants",
+        "description": "Comfortable track pants with elastic waistband",
+        "price": 2299,
+        "category": "Men's",
+        "subcategory": "Activewear",
+        "image": "https://images.unsplash.com/photo-1560269999-cef6ebd23ad3?w=400",
+        "rating": 4.5,
+        "reviews": 1678,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "Gray",
+            "Olive"
+        ],
+        "inStock": true,
+        "tags": [
+            "track-pants",
+            "activewear",
+            "comfort",
+            "athletic"
+        ]
+    },
+    {
+        "id": "cloth_034",
+        "name": "Crop Top",
+        "description": "Trendy crop top in soft jersey fabric",
+        "price": 1299,
+        "category": "Women's",
+        "subcategory": "Tops",
+        "image": "https://images.unsplash.com/photo-1564859228273-274232fdb516?w=400",
+        "rating": 4.6,
+        "reviews": 2892,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L"
+        ],
+        "colors": [
+            "White",
+            "Black",
+            "Pink",
+            "Beige"
+        ],
+        "inStock": true,
+        "tags": [
+            "crop-top",
+            "trendy",
+            "casual",
+            "summer"
+        ]
+    },
+    {
+        "id": "cloth_035",
+        "name": "Tote Bag Canvas",
+        "description": "Large canvas tote bag for everyday use",
+        "price": 1799,
+        "category": "Accessories",
+        "subcategory": "Bags",
+        "image": "https://images.unsplash.com/photo-1565170147102-4a1fb25ed8df?w=400",
+        "rating": 4.7,
+        "reviews": 1234,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Natural",
+            "Black",
+            "Navy"
+        ],
+        "inStock": true,
+        "tags": [
+            "tote",
+            "canvas",
+            "bag",
+            "everyday"
+        ]
+    },
+    {
+        "id": "cloth_036",
+        "name": "Bomber Jacket",
+        "description": "Classic bomber jacket with ribbed cuffs",
+        "price": 6999,
+        "category": "Men's",
+        "subcategory": "Jackets",
+        "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400",
+        "rating": 4.8,
+        "reviews": 1567,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "Olive",
+            "Burgundy"
+        ],
+        "inStock": true,
+        "tags": [
+            "bomber",
+            "jacket",
+            "classic",
+            "streetwear"
+        ]
+    },
+    {
+        "id": "cloth_037",
+        "name": "Wide Leg Trousers",
+        "description": "High-waisted wide leg trousers",
+        "price": 3799,
+        "category": "Women's",
+        "subcategory": "Pants",
+        "image": "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=400",
+        "rating": 4.7,
+        "reviews": 892,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Black",
+            "Navy",
+            "Beige",
+            "White"
+        ],
+        "inStock": true,
+        "tags": [
+            "trousers",
+            "wide-leg",
+            "elegant",
+            "trendy"
+        ]
+    },
+    {
+        "id": "cloth_038",
+        "name": "Chelsea Boots",
+        "description": "Leather Chelsea boots with elastic sides",
+        "price": 7499,
+        "category": "Footwear",
+        "subcategory": "Boots",
+        "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=400",
+        "rating": 4.9,
+        "reviews": 2134,
+        "sizes": [
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+        ],
+        "colors": [
+            "Brown",
+            "Black",
+            "Tan"
+        ],
+        "inStock": true,
+        "tags": [
+            "boots",
+            "chelsea",
+            "leather",
+            "classic"
+        ]
+    },
+    {
+        "id": "cloth_039",
+        "name": "Statement Necklace",
+        "description": "Bold statement necklace with geometric design",
+        "price": 2499,
+        "category": "Accessories",
+        "subcategory": "Jewelry",
+        "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400",
+        "rating": 4.5,
+        "reviews": 567,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Gold",
+            "Silver",
+            "Rose Gold"
+        ],
+        "inStock": true,
+        "tags": [
+            "necklace",
+            "jewelry",
+            "statement",
+            "accessories"
+        ]
+    },
+    {
+        "id": "cloth_040",
+        "name": "Henley Long Sleeve",
+        "description": "Casual henley shirt with button placket",
+        "price": 1999,
+        "category": "Men's",
+        "subcategory": "T-Shirts",
+        "image": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400",
+        "rating": 4.6,
+        "reviews": 1892,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "Gray",
+            "Navy",
+            "Black",
+            "Burgundy"
+        ],
+        "inStock": true,
+        "tags": [
+            "henley",
+            "long-sleeve",
+            "casual",
+            "comfort"
+        ]
+    },
+    {
+        "id": "cloth_051",
+        "name": "Elegant Silk Saree",
+        "description": "Premium handwoven silk saree with intricate golden border and traditional designs",
+        "price": 5999,
+        "category": "Women's",
+        "subcategory": "Ethnic Wear",
+        "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400",
+        "rating": 4.9,
+        "reviews": 1847,
+        "sizes": [
+            "One Size"
+        ],
+        "colors": [
+            "Royal Blue",
+            "Maroon Red",
+            "Emerald Green",
+            "Golden Yellow"
+        ],
+        "inStock": true,
+        "tags": [
+            "ethnic",
+            "traditional",
+            "indian",
+            "saree",
+            "silk",
+            "festive",
+            "wedding",
+            "trending"
+        ]
+    },
+    {
+        "id": "cloth_052",
+        "name": "Designer Embroidered Blouse",
+        "description": "Beautifully embroidered designer blouse with intricate thread work and sequins",
+        "price": 2499,
+        "category": "Women's",
+        "subcategory": "Ethnic Wear",
+        "image": "https://images.unsplash.com/photo-1583391733981-5aff7c8e7b48?w=400",
+        "rating": 4.8,
+        "reviews": 1234,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "Gold",
+            "Silver",
+            "Maroon",
+            "Navy Blue",
+            "Pink"
+        ],
+        "inStock": true,
+        "tags": [
+            "ethnic",
+            "traditional",
+            "indian",
+            "blouse",
+            "embroidered",
+            "designer",
+            "festive",
+            "trending"
+        ]
+    },
+    {
+        "id": "cloth_053",
+        "name": "Embroidered Kurti Set",
+        "description": "Elegant embroidered kurti with matching palazzo pants, perfect for ethnic occasions",
+        "price": 3499,
+        "category": "Women's",
+        "subcategory": "Ethnic Wear",
+        "image": "https://images.unsplash.com/photo-1609783422985-56954a483f35?w=400",
+        "rating": 4.7,
+        "reviews": 2156,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "colors": [
+            "White",
+            "Pink",
+            "Sky Blue",
+            "Peach",
+            "Mint Green"
+        ],
+        "inStock": true,
+        "tags": [
+            "ethnic",
+            "traditional",
+            "indian",
+            "kurti",
+            "embroidered",
+            "festive",
+            "casual",
+            "bestseller"
+        ]
+    },
+    {
+        "id": "cloth_054",
+        "name": "Royal Ethnic Gown",
+        "description": "Luxurious floor-length ethnic gown with embellished bodice and flowing silhouette",
+        "price": 6999,
+        "category": "Women's",
+        "subcategory": "Ethnic Wear",
+        "image": "https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?w=400",
+        "rating": 4.9,
+        "reviews": 987,
+        "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "colors": [
+            "Royal Blue",
+            "Wine Red",
+            "Emerald Green",
+            "Black",
+            "Golden"
+        ],
+        "inStock": true,
+        "tags": [
+            "ethnic",
+            "traditional",
+            "indian",
+            "gown",
+            "luxury",
+            "festive",
+            "wedding",
+            "trending"
+        ]
+    }
+]

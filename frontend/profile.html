@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChicAI | My Style Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --lavender: #E8D5F2;
+            --lavender-dark: #C9A8E0;
+            --blush: #FFE4EC;
+            --blush-dark: #FFB8D1;
+            --mint: #D4F5E9;
+            --mint-dark: #A8E6CE;
+            --cream: #FFF9F0;
+            --text-primary: #2D2A4A;
+            --text-secondary: #6B6587;
+            --accent-purple: #9B7BCC;
+            --accent-pink: #F78FB3;
+            --button-gradient: linear-gradient(135deg, #C9A8E0 0%, #FFB8D1 100%);
+            --radius-lg: 24px;
+            --shadow-soft: 0 4px 20px rgba(155, 123, 204, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(200, 168, 224, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--button-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 3rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--lavender);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent-purple);
+            border: 4px solid white;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .profile-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: var(--text-secondary);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .order-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--lavender);
+        }
+
+        .order-id {
+            font-weight: 700;
+            color: var(--accent-purple);
+        }
+
+        .order-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .order-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--mint);
+            color: #2D5A4A;
+        }
+
+        .order-items {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+
+        .order-item {
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-item-name {
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 80px;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .order-total {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .btn-view {
+            background: var(--cream);
+            color: var(--accent-purple);
+            border: 2px solid var(--lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view:hover {
+            background: var(--lavender);
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        /* Tracking Timeline Styles */
+        .tracking-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tracking-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .timeline {
+            margin-top: 2rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--lavender);
+        }
+
+        .timeline-step {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--lavender);
+            z-index: 1;
+        }
+
+        .timeline-step.active::before {
+            background: var(--accent-purple);
+            border-color: var(--lavender-dark);
+        }
+
+        .timeline-step.completed::before {
+            background: var(--mint-dark);
+            border-color: var(--mint);
+        }
+
+        .step-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .step-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo" id="main-logo">ChicAI</a>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <a href="/" style="text-decoration: none; color: var(--text-primary); font-weight: 500;">Home</a>
+                <button onclick="logout()"
+                    style="background: none; border: 1px solid var(--lavender); padding: 0.5rem 1rem; border-radius: 12px; cursor: pointer;">Logout
+                    👋</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Profile Info -->
+        <div class="profile-card">
+            <div class="profile-avatar" id="avatar-initial">?</div>
+            <div class="profile-info">
+                <h1>Hello, <span id="user-name-display">Loading...</span>! ✨</h1>
+                <p id="user-email-display">loading...</p>
+                <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <span id="role-badge" class="order-status" style="background: var(--blush);">Member 💖</span>
+                    <a href="/support.html" class="order-status"
+                        style="background: var(--lavender); text-decoration: none; color: inherit;">My Support Tickets
+                        🎫</a>
+                    <a id="admin-link" href="/admin.html" class="order-status"
+                        style="background: var(--mint); text-decoration: none; color: inherit; display: none;">Admin
+                        Dashboard ⚙️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recently Viewed -->
+        <div id="recently-viewed-section" style="display: none; margin-bottom: 3rem;">
+            <h2 class="section-title">✨ Recently Viewed</h2>
+            <div class="order-items" id="recent-items-list"
+                style="padding: 1rem; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);">
+                <!-- Recent items will be injected here -->
+            </div>
+        </div>
+
+        <!-- Order History -->
+        <h2 class="section-title">🛍️ My Order History</h2>
+        <div id="orders-list">
+            <!-- Loading state -->
+            <div class="empty-orders">Loading your stellar orders... ✨</div>
+        </div>
+    </div>
+
+    <!-- Tracking Modal -->
+    <div id="tracking-modal" class="tracking-modal" onclick="closeTrackingModal(event)">
+        <div class="tracking-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeTrackingModal(null)">&times;</span>
+            <h2 id="modal-order-id">Order Tracking</h2>
+            <div id="timeline-container">
+                <!-- Timeline will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 ChicAI Style. Stay Fabulous! 🌸</p>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadUserProfile();
+            loadOrderHistory();
+        });
+
+        function checkAuth() {
+            const token = localStorage.getItem('chicai-token');
+            const user = JSON.parse(localStorage.getItem('chicai-user'));
+            const logo = document.getElementById('main-logo');
+
+            if (!token || !user) {
+                window.location.href = '/auth.html';
+                return;
+            }
+
+            // Show icon logo as requested
+            logo.innerHTML = `<span style="font-size: 2rem;">✨</span>`;
+        }
+
+        async function loadUserProfile() {
+            const token = localStorage.getItem('chicai-token');
+            try {
+                const response = await fetch(`${API_URL}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    const user = result.data.user;
+                    document.getElementById('user-name-display').innerText = user.name;
+                    document.getElementById('user-email-display').innerText = user.email;
+                    document.getElementById('avatar-initial').innerText = user.name.charAt(0).toUpperCase();
+
+                    // Show admin link if admin or support
+                    if (user.role === 'admin' || user.role === 'support') {
+                        document.getElementById('admin-link').style.display = 'inline-block';
+                        document.getElementById('role-badge').innerText = user.role.charAt(0).toUpperCase() + user.role.slice(1) + ' ✨';
+                    }
+
+                    // Populate recently viewed
+                    if (user.browsingHistory && user.browsingHistory.length > 0) {
+                        const recentSection = document.getElementById('recently-viewed-section');
+                        const recentList = document.getElementById('recent-items-list');
+                        recentSection.style.display = 'block';
+
+                        // Populate with unique products, most recent first
+                        const seen = new Set();
+                        recentList.innerHTML = user.browsingHistory
+                            .filter(h => h.product)
+                            .filter(h => {
+                                const id = h.product._id.toString();
+                                if (seen.has(id)) return false;
+                                seen.add(id);
+                                return true;
+                            })
+                            .slice(0, 10)
+                            .map(h => `
+                                <div class="order-item" style="cursor: pointer;" onclick="window.location.href='/index.html#card-${h.product._id}'">
+                                    <img src="${h.product.images[0]}" alt="${h.product.name}">
+                                    <div class="order-item-name">${h.product.name}</div>
+                                </div>
+                            `).join('');
+                    }
+                }
+            } catch (err) {
+                console.error('Profile load failed:', err);
+                // Fallback to local storage if API fails
+                const user = JSON.parse(localStorage.getItem('chicai-user'));
+                if (user) {
+                    document.getElementById('user-name-display').innerText = user.name;
+                    document.getElementById('user-email-display').innerText = user.email;
+                    document.getElementById('avatar-initial').innerText = user.name ? user.name.charAt(0).toUpperCase() : '?';
+                }
+            }
+        }
+
+        async function loadOrderHistory() {
+            const token = localStorage.getItem('chicai-token');
+            const listEl = document.getElementById('orders-list');
+
+            try {
+                const response = await fetch(`${API_URL}/orders`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const orders = result.data.orders;
+                    if (orders.length === 0) {
+                        listEl.innerHTML = `
+                            <div class="empty-orders">
+                                <p style="font-size: 4rem; margin-bottom: 1rem;">🛍️</p>
+                                <h3>No orders yet, bestie!</h3>
+                                <p>Time to treat yourself to some style! ✨</p>
+                                <a href="/" class="btn-view" style="display: inline-block; margin-top: 1rem; text-decoration: none;">Start Shopping</a>
+                            </div>
+                        `;
+                    } else {
+                        listEl.innerHTML = orders.map(order => `
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-id">Order #${order.orderNumber}</div>
+                                        <div class="order-date">${new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+                                    </div>
+                                    <div class="order-status" style="background: ${getStatusColor(order.orderStatus)}">${order.orderStatus}</div>
+                                </div>
+                                <div class="order-items">
+                                    ${order.items.map(item => `
+                                        <div class="order-item">
+                                            <img src="${item.image}" alt="${item.name}">
+                                            <div class="order-item-name">${item.name}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="order-footer">
+                                    <div class="order-total">Total: ₹${order.total.toLocaleString('en-IN')}</div>
+                                    <button class="btn-view" onclick="openTrackingModal('${order._id}')">Track Order 🚚</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                listEl.innerHTML = '<div class="empty-orders">Error loading orders. Please try again.</div>';
+            }
+        }
+
+        function getStatusColor(status) {
+            switch (status) {
+                case 'Delivered': return 'var(--mint)';
+                case 'Cancelled': return '#FFE4EC';
+                case 'Shipped': return '#E8D5F2';
+                default: return 'var(--cream)';
+            }
+        }
+
+        async function openTrackingModal(orderId) {
+            const token = localStorage.getItem('chicai-token');
+            const modal = document.getElementById('tracking-modal');
+            const container = document.getElementById('timeline-container');
+            const idDisplay = document.getElementById('modal-order-id');
+
+            modal.style.display = 'flex';
+            container.innerHTML = '<p>Fetching tracking info... 🌸</p>';
+
+            try {
+                const response = await fetch(`${API_URL}/orders/${orderId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    const order = result.data.order;
+                    idDisplay.innerText = `Track Order #${order.orderNumber}`;
+
+                    const statuses = ['Processing', 'Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
+                    const currentIdx = statuses.indexOf(order.orderStatus);
+
+                    let html = '<div class="timeline">';
+                    statuses.forEach((status, idx) => {
+                        let className = '';
+                        if (idx < currentIdx) className = 'completed';
+                        else if (idx === currentIdx) className = 'active';
+
+                        html += `
+                            <div class="timeline-step ${className}">
+                                <span class="step-label">${status}</span>
+                                <span class="step-date">${idx <= currentIdx ? 'In Progress' : 'Pending'}</span>
+                            </div>
+                        `;
+                    });
+
+                    if (order.orderStatus === 'Cancelled') {
+                        html += `
+                            <div class="timeline-step active" style="color: var(--accent-pink);">
+                                <span class="step-label">Cancelled</span>
+                                <span class="step-date">Your order was cancelled.</span>
+                            </div>
+                        `;
+                    }
+
+                    html += '</div>';
+                    container.innerHTML = html;
+                }
+            } catch (error) {
+                container.innerHTML = '<p>Could not load tracking information. 💔</p>';
+            }
+        }
+
+        function closeTrackingModal(e) {
+            if (!e || e.target.id === 'tracking-modal' || e.target.className === 'close-modal') {
+                document.getElementById('tracking-modal').style.display = 'none';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('chicai-token');
+            localStorage.removeItem('chicai-user');
+            window.location.href = '/';
+        }
+    </script>
+</body>
+
+</html>

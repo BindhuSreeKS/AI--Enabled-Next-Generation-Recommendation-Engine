@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChicAI Style | AI-Powered Fashion Store</title>
+    <meta name="description"
+        content="Smart fashion shopping with AI-powered recommendations by Stella, your personal fashion buddy">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* ChicAI Soft Pastel Palette */
+            --lavender: #E8D5F2;
+            --lavender-dark: #C9A8E0;
+            --blush: #FFE4EC;
+            --blush-dark: #FFB8D1;
+            --mint: #D4F5E9;
+            --mint-dark: #A8E6CE;
+            --cream: #FFF9F0;
+            --cream-dark: #F5EBE0;
+
+            /* Text Colors */
+            --text-primary: #2D2A4A;
+            --text-secondary: #6B6587;
+            --text-light: #9991B3;
+
+            /* Accent Colors */
+            --accent-purple: #9B7BCC;
+            --accent-pink: #F78FB3;
+            --accent-gradient: linear-gradient(135deg, #E8D5F2 0%, #FFE4EC 50%, #D4F5E9 100%);
+            --button-gradient: linear-gradient(135deg, #C9A8E0 0%, #FFB8D1 100%);
+
+            /* Spacing */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+
+            /* Shadows */
+            --shadow-soft: 0 4px 20px rgba(155, 123, 204, 0.15);
+            --shadow-medium: 0 8px 30px rgba(155, 123, 204, 0.20);
+            --shadow-glow: 0 0 30px rgba(247, 143, 179, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(200, 168, 224, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--button-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo span {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            font-size: 1.2rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-purple);
+            background: var(--lavender);
+        }
+
+        .cart-btn {
+            position: relative;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-lg);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-pink);
+            color: white;
+            font-size: 0.75rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--accent-gradient);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '✨';
+            position: absolute;
+            font-size: 4rem;
+            top: 20%;
+            right: 15%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .hero-text h1 span {
+            background: var(--button-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--accent-purple);
+            border: 2px solid var(--lavender-dark);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--lavender);
+            border-color: var(--accent-purple);
+        }
+
+        .hero-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .hero-badge {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            font-weight: 600;
+        }
+
+        .hero-badge.top {
+            top: -20px;
+            right: 20px;
+            color: var(--accent-purple);
+        }
+
+        .hero-badge.bottom {
+            bottom: -20px;
+            left: 20px;
+            color: var(--accent-pink);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .section-header .emoji {
+            font-size: 2rem;
+            margin-right: 0.5rem;
+        }
+
+        /* AI Recommendations */
+        .ai-section {
+            background: linear-gradient(135deg, rgba(232, 213, 242, 0.3) 0%, rgba(255, 228, 236, 0.3) 100%);
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--button-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--lavender);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-lg);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--lavender);
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .product-card .ai-pick {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--button-gradient);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            z-index: 10;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-image-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--accent-pink);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            color: #FFD700;
+        }
+
+        .rating-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .product-sizes {
+            display: flex;
+            gap: 0.5rem;
+            margin: 0.75rem 0;
+            flex-wrap: wrap;
+        }
+
+        .size-tag {
+            background: var(--cream);
+            padding: 0.25rem 0.6rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+        }
+
+        .add-to-cart {
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--lavender);
+            border-radius: var(--radius-xl);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-purple);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-light);
+        }
+
+        /* Stella AI Chat Widget */
+        .stella-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+        }
+
+        .stella-button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--button-gradient);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(247, 143, 179, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 15px rgba(247, 143, 179, 0);
+            }
+        }
+
+        .stella-button:hover {
+            transform: scale(1.1);
+        }
+
+        .stella-chat {
+            position: absolute;
+            bottom: 90px;
+            right: 0;
+            width: 380px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        .stella-chat.open {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stella-header {
+            background: var(--button-gradient);
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .stella-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stella-header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .stella-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: var(--cream);
+        }
+
+        .stella-message {
+            margin-bottom: 1rem;
+        }
+
+        .stella-message.bot {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stella-message.user {
+            background: var(--lavender);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-left: 2rem;
+        }
+
+        .stella-input-container {
+            padding: 1rem;
+            border-top: 1px solid var(--lavender);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .stella-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--lavender);
+            border-radius: var(--radius-lg);
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+
+        .stella-input:focus {
+            border-color: var(--accent-purple);
+        }
+
+        .stella-send {
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .stella-send:hover {
+            transform: scale(1.05);
+        }
+
+        .quick-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .quick-option {
+            background: var(--lavender);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--accent-purple);
+        }
+
+        .quick-option:hover {
+            background: var(--lavender-dark);
+        }
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(45, 42, 74, 0.5);
+            z-index: 9998;
+            display: none;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: var(--shadow-medium);
+            z-index: 9999;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--lavender);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: var(--accent-purple);
+            font-weight: 700;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--lavender);
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--accent-pink);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--lavender);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            box-shadow: var(--shadow-glow);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .empty-cart span {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, var(--cream) 25%, var(--lavender) 50%, var(--cream) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-md);
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-pink);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .size-selector {
+            margin: 0.75rem 0;
+        }
+
+        .size-btns {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            border: 1px solid var(--lavender);
+            background: white;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .size-btn:hover {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        .size-btn.active {
+            background: var(--accent-purple);
+            color: white;
+            border-color: var(--accent-purple);
+            box-shadow: 0 2px 8px rgba(155, 123, 204, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .stella-chat {
+                width: calc(100vw - 2rem);
+                right: -1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="main-logo" style="cursor: pointer;" onclick="window.location.href='/'">ChicAI
+                    <span>Style</span>
+                </div>
+                <nav>
+                    <a href="#" class="active">Home</a>
+                    <a href="#ai-picks">AI Picks</a>
+                    <a href="#shop">Shop</a>
+                    <a href="#categories">Categories</a>
+                </nav>
+                <div class="header-actions" style="display: flex; gap: 1rem; align-items: center;">
+                    <div id="auth-section">
+                        <a href="/auth.html" class="filter-btn" style="text-decoration: none;">Login 👤</a>
+                    </div>
+                    <button class="cart-btn" onclick="openCart()">
+                        🛒 Cart
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="ai-badge">✨ AI-Powered Fashion</div>
+                    <h1>Your Personal <span>Fashion Buddy</span> is Here!</h1>
+                    <p>Meet Stella – your friendly AI assistant who understands your style! Get personalized
+                        recommendations, outfit ideas, and shopping tips just for you 💖</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary"
+                            onclick="document.getElementById('ai-picks').scrollIntoView({behavior: 'smooth'})">
+                            ✨ Get AI Recommendations
+                        </button>
+                        <button class="btn-secondary"
+                            onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">
+                            Browse Collection
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-badge top">🌸 Stella's Pick</div>
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500" alt="Fashion Model">
+                    <div class="hero-badge bottom">💖 Curated for You</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recommendations Section -->
+    <section class="ai-section" id="ai-picks">
+        <div class="container">
+            <div class="section-header">
+                <span class="emoji">🤖</span>
+                <h2>Stella's Picks for You</h2>
+                <p>AI-curated recommendations based on trending styles and your preferences</p>
+            </div>
+            <div class="products-grid" id="ai-recommendations-grid">
+                <!-- AI recommendations will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop All Section -->
+    <section id="shop">
+        <div class="container">
+            <div class="section-header">
+                <span class="emoji">👗</span>
+                <h2>Shop Our Collection</h2>
+                <p>Explore our curated selection of trendy clothing and accessories</p>
+            </div>
+
+            <!-- Search -->
+            <div class="search-container">
+                <input type="text" class="search-input" id="search-input" placeholder="🔍 Search for products...">
+            </div>
+
+            <!-- Category Filters -->
+            <div class="category-filters" id="category-filters">
+                <button class="filter-btn active" data-category="All">All</button>
+                <button class="filter-btn" data-category="Men's">👔 Men</button>
+                <button class="filter-btn" data-category="Women's">👗 Women</button>
+                <button class="filter-btn" data-category="Footwear">👟 Footwear</button>
+                <button class="filter-btn" data-category="Accessories">👜 Accessories</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+
+            <!-- Load More Button -->
+            <div id="load-more-container" style="text-align: center; margin-top: 2rem;">
+                <button id="load-more-btn" class="btn-secondary" onclick="loadMoreProducts()" style="display: none;">
+                    Load More Products ✨
+                </button>
+                <p id="loading-indicator" style="display: none; color: var(--text-secondary);">Loading more products...
+                    💖</p>
+                <p id="no-more-products" style="display: none; color: var(--text-secondary); margin-top: 1rem;">You've
+                    seen all products! 🎉</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>ChicAI Style</h4>
+                    <p style="color: rgba(255,255,255,0.7);">Your AI-powered fashion destination. Personalized style,
+                        curated just for you. 💖</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a href="#shop" onclick="loadProducts('Women\'s')">Women's Fashion</a>
+                    <a href="#shop" onclick="loadProducts('Men\'s')">Men's Fashion</a>
+                    <a href="#shop" onclick="loadProducts('Accessories')">Accessories</a>
+                    <a href="#shop" onclick="loadProducts('Footwear')">Footwear</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="/support.html">Customer Support</a>
+                    <a href="/support.html">Contact Us</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Returns</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ChicAI Style. Made with 💖 and AI---SIT</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛍️ Your Cart</h3>
+            <button class="close-cart" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be rendered here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="window.location.href='/checkout.html'">Proceed to Checkout 💳</button>
+        </div>
+    </div>
+
+    <!-- Stella AI Chat Widget -->
+    <div class="stella-widget">
+        <div class="stella-chat" id="stella-chat">
+            <div class="stella-header">
+                <h3>🌸 Stella – Fashion Buddy</h3>
+                <p>Hey bestie! I'm here to help you look amazing! ✨</p>
+            </div>
+            <div class="stella-messages" id="stella-messages">
+                <div class="stella-message bot">
+                    <p>Hey gorgeous! 💖 I'm Stella, your personal fashion buddy!</p>
+                    <p>Tell me what you're looking for – casual outfits, date night looks, office wear, or sporty vibes?
+                        I'll find the perfect pieces for you! ✨</p>
+                    <div class="quick-options">
+                        <button class="quick-option" onclick="sendQuickMessage('casual')">🌸 Casual</button>
+                        <button class="quick-option" onclick="sendQuickMessage('date night')">💕 Date Night</button>
+                        <button class="quick-option" onclick="sendQuickMessage('office')">💼 Office</button>
+                        <button class="quick-option" onclick="sendQuickMessage('sporty')">🏃‍♀️ Sporty</button>
+                    </div>
+                </div>
+            </div>
+            <div class="stella-input-container">
+                <input type="text" class="stella-input" id="stella-input" placeholder="Ask Stella anything...">
+                <button class="stella-send" onclick="sendStellaMessage()">Send</button>
+            </div>
+        </div>
+        <button class="stella-button" onclick="toggleStellaChat()">🌸</button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span>✓</span> <span id="toast-message">Added to cart!</span>
+    </div>
+
+    <script>
+        // State
+        let products = [];
+        let cart = JSON.parse(localStorage.getItem('chicai-cart')) || [];
+        let currentCategory = 'All';
+
+        // API Base URL
+        const API_URL = 'http://localhost:5000/api';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('🚀 ChicAI: Initializing frontend...');
+            try {
+                checkAuth();
+            } catch (e) {
+                console.error('❌ CheckAuth failed:', e);
+            }
+
+            try {
+                console.log('📡 Fetching products and recommendations...');
+                const [p1, p2] = await Promise.all([
+                    loadProducts().catch(err => {
+                        console.error('Failed to load products:', err);
+                        return [];
+                    }),
+                    loadAIRecommendations().catch(err => {
+                        console.error('Failed to load AI recommendations:', err);
+                        return [];
+                    })
+                ]);
+
+                // Merge into global products array
+                const allFetched = [...(p1 || []), ...(p2 || [])];
+                const uniqueProducts = [];
+                const seenIds = new Set();
+
+                allFetched.forEach(p => {
+                    const id = p.id || p._id;
+                    if (id && !seenIds.has(id)) {
+                        seenIds.add(id);
+                        uniqueProducts.push({ ...p, id });
+                    }
+                });
+
+                products = uniqueProducts;
+                window.products = products; // Expose for browser debugging
+                console.log('✅ Global products initialized:', products.length);
+            } catch (err) {
+                console.error('❌ Initialization failed during data fetch:', err);
+            }
+
+            try {
+                updateCartUI();
+                setupEventListeners();
+                console.log('✨ ChicAI: Frontend ready!');
+            } catch (err) {
+                console.error('❌ Final setup failed:', err);
+            }
+        });
+
+        // Auth Functions
+        function checkAuth() {
+            try {
+                const token = localStorage.getItem('chicai-token');
+                const userRaw = localStorage.getItem('chicai-user');
+                let user = null;
+
+                try {
+                    user = userRaw ? JSON.parse(userRaw) : null;
+                } catch (e) {
+                    console.error('Corrupt user data in localStorage');
+                    localStorage.removeItem('chicai-user');
+                }
+
+                const authSection = document.getElementById('auth-section');
+                const logo = document.getElementById('main-logo');
+
+                if (!authSection || !logo) return; // Guard for pages without these elements
+
+                if (token && user) {
+                    // Change logo to icon
+                    logo.innerHTML = `<span style="font-size: 2rem;">✨</span>`;
+                    logo.style.cursor = 'pointer';
+                    logo.onclick = () => window.location.href = '/';
+
+                    authSection.innerHTML = `
+                        <div class="user-profile" style="display: flex; gap: 0.5rem; align-items: center; position: relative; cursor: pointer;" onclick="toggleUserMenu()">
+                            <span style="font-weight: 600; color: var(--accent-purple);">Hi, ${user.name ? user.name.split(' ')[0] : 'User'}! ✨</span>
+                            <div id="user-menu" style="display: none; position: absolute; top: 100%; right: 0; background: white; box-shadow: var(--shadow-medium); border-radius: 12px; padding: 0.5rem; width: 151px; z-index: 1001; margin-top: 0.5rem;">
+                                <a href="/profile.html" style="display: block; text-decoration: none; padding: 0.5rem; color: var(--text-primary); font-weight: 500; border-bottom: 1px solid var(--lavender);">My Profile 👤</a>
+                                ${user.role === 'admin' ? '<a href="/admin.html" style="display: block; text-decoration: none; padding: 0.5rem; color: var(--accent-purple); font-weight: 600; border-bottom: 1px solid var(--lavender);">Admin Dashboard 🛠️</a>' : ''}
+                                <button onclick="logout()" style="width: 100%; text-align: left; background: none; border: none; padding: 0.5rem; color: var(--accent-pink); cursor: pointer; font-weight: 600; font-family: 'Poppins', sans-serif;">Logout 👋</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    logo.innerHTML = `ChicAI <span>Style</span>`;
+                    logo.onclick = null;
+                    authSection.innerHTML = `<a href="/auth.html" class="filter-btn" style="text-decoration: none;">Login 👤</a>`;
+                }
+            } catch (err) {
+                console.error('Logic error in checkAuth:', err);
+            }
+        }
+
+        function toggleUserMenu() {
+            const menu = document.getElementById('user-menu');
+            menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function logout() {
+            localStorage.removeItem('chicai-token');
+            localStorage.removeItem('chicai-user');
+            window.location.reload();
+        }
+
+        // Pagination state
+        let currentPage = 1;
+        let totalPages = 1;
+        let currentSearch = '';
+
+        // Load Products with pagination
+        async function loadProducts(category = 'All', search = '', page = 1, append = false) {
+            try {
+                currentCategory = category;
+                currentSearch = search;
+                currentPage = page;
+
+                let url = `${API_URL}/products`;
+                const params = new URLSearchParams();
+                if (category !== 'All') params.append('category', category);
+                if (search) params.append('search', search);
+                params.append('page', page);
+                params.append('limit', 12);
+                if (params.toString()) url += '?' + params.toString();
+
+                const response = await fetch(url);
+                const result = await response.json();
+
+                // Handle the nested response structure from backend
+                let fetchedProducts = result.data?.products || result.products || result;
+                const pagination = result.data?.pagination;
+
+                if (pagination) {
+                    totalPages = pagination.pages || 1;
+                    currentPage = pagination.page || page;
+                }
+
+                // Map backend fields to frontend expected format
+                fetchedProducts = fetchedProducts.map(p => ({
+                    ...p,
+                    id: p._id || p.id,
+                    image: p.images?.[0] || p.image || 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400'
+                }));
+
+                renderProducts(fetchedProducts, append);
+                updateLoadMoreButton();
+                return fetchedProducts;
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showToast('Unable to load products. Please try again.');
+                return [];
+            }
+        }
+
+        // Load More Products
+        async function loadMoreProducts() {
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            const loadingIndicator = document.getElementById('loading-indicator');
+
+            loadMoreBtn.style.display = 'none';
+            loadingIndicator.style.display = 'block';
+
+            await loadProducts(currentCategory, currentSearch, currentPage + 1, true);
+
+            loadingIndicator.style.display = 'none';
+        }
+
+        // Update Load More Button visibility
+        function updateLoadMoreButton() {
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            const noMoreProducts = document.getElementById('no-more-products');
+
+            if (currentPage < totalPages) {
+                loadMoreBtn.style.display = 'inline-block';
+                noMoreProducts.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'none';
+                if (currentPage > 1) {
+                    noMoreProducts.style.display = 'block';
+                }
+            }
+        }
+
+        // Fetch AI Recommendations
+        async function loadAIRecommendations() {
+            try {
+                const response = await fetch(`${API_URL}/recommendations`);
+                const result = await response.json();
+                // Handle the nested response structure from backend
+                let aiPicks = result.data?.recommendations || result.recommendations || result;
+                // Map backend fields to frontend expected format
+                aiPicks = (Array.isArray(aiPicks) ? aiPicks : []).map(p => ({
+                    ...p,
+                    id: p._id || p.id,
+                    image: p.images?.[0] || p.image || 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400'
+                }));
+                renderAIRecommendations(aiPicks);
+                return aiPicks; // Return the processed AI picks
+            } catch (error) {
+                console.error('Error loading AI recommendations:', error);
+                return []; // Defensive return
+            }
+        }
+
+        // Render Products (append mode for pagination)
+        function renderProducts(productsToRender, append = false) {
+            const grid = document.getElementById('products-grid');
+            const html = productsToRender.map(product => createProductCard(product)).join('');
+            if (append) {
+                grid.innerHTML += html;
+            } else {
+                grid.innerHTML = html;
+            }
+        }
+
+        // Render AI Recommendations
+        function renderAIRecommendations(recommendations) {
+            const grid = document.getElementById('ai-recommendations-grid');
+            grid.innerHTML = recommendations.map(product => createProductCard(product, true)).join('');
+        }
+
+        // Create Product Card HTML
+        function createProductCard(product, isAIPick = false) {
+            const stars = '★'.repeat(Math.floor(product.rating)) + '☆'.repeat(5 - Math.floor(product.rating));
+
+            // Create size selector buttons
+            const sizesHtml = product.sizes.map((size, index) =>
+                `<button class="size-btn ${index === 0 ? 'active' : ''}" 
+                    onclick="selectSize(event, '${product.id}', '${size}')"
+                    data-product="${product.id}" 
+                    data-size="${size}">${size}</button>`
+            ).join('');
+
+            return `
+                <div class="product-card" id="card-${product.id}">
+                    ${isAIPick || product.aiPick ? `<div class="ai-pick">✨ AI Pick</div>` : ''}
+                    <div class="product-image-wrapper">
+                        <img src="${product.image}" 
+                             alt="${product.name}" 
+                             class="product-image"
+                             onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80&auto=format&fit=crop'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-rating">
+                            <span class="stars">${stars}</span>
+                            <span class="rating-text">${product.rating} (${product.reviews})</span>
+                        </div>
+                        <div class="size-selector">
+                            <label style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem; display: block;">Select Size:</label>
+                            <div class="size-btns">${sizesHtml}</div>
+                        </div>
+                        ${product.aiReason ? `<p style="font-size: 0.85rem; color: var(--accent-pink); margin: 0.5rem 0;">${product.aiReason}</p>` : ''}
+                        <div class="product-footer">
+                            <div class="product-price">₹${product.price.toLocaleString('en-IN')}</div>
+                            <button class="add-to-cart" onclick="addToCart('${product.id}')">
+                                Add 🛒
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Size Selection Logic
+        function selectSize(event, productId, size) {
+            event.stopPropagation();
+            const card = document.getElementById(`card-${productId}`);
+            const buttons = card.querySelectorAll('.size-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Store selected size in card attribute
+            card.dataset.selectedSize = size;
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Category filters
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.dataset.category;
+                    loadProducts(currentCategory, document.getElementById('search-input').value);
+                });
+            });
+
+            // Search
+            const searchInput = document.getElementById('search-input');
+            let searchTimeout;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    loadProducts(currentCategory, e.target.value);
+                }, 300);
+            });
+
+            // Stella input
+            document.getElementById('stella-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendStellaMessage();
+            });
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Get selected size from UI
+            const card = document.getElementById(`card-${productId}`);
+            const activeSizeBtn = card?.querySelector('.size-btn.active');
+            const selectedSize = activeSizeBtn ? activeSizeBtn.dataset.size : (product.sizes[0] || 'M');
+
+            const cartId = `${productId}-${selectedSize}`;
+            const existingItem = cart.find(item => item.cartId === cartId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...product,
+                    cartId,
+                    selectedSize,
+                    quantity: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`${product.name} (${selectedSize}) added to cart! 💖`);
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateQuantity(cartId, delta) {
+            const item = cart.find(i => i.cartId === cartId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(cartId);
+                } else {
+                    saveCart();
+                    updateCartUI();
+                }
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('chicai-cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            document.getElementById('cart-count').textContent = count;
+            document.getElementById('cart-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+
+            const cartItemsEl = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `
+                    <div class="empty-cart">
+                        <span>🛍️</span>
+                        <p>Your cart is empty</p>
+                        <p>Let Stella help you find something amazing!</p>
+                    </div>
+                `;
+            } else {
+                cartItemsEl.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')} | Size: ${item.selectedSize}</div>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="updateQuantity('${item.cartId}', -1)">−</button>
+                                <span>${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity('${item.cartId}', 1)">+</button>
+                                <button class="remove-item" onclick="removeFromCart('${item.cartId}')">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cart-sidebar').classList.add('open');
+            document.getElementById('cart-overlay').classList.add('open');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-sidebar').classList.remove('open');
+            document.getElementById('cart-overlay').classList.remove('open');
+        }
+
+        // Stella Chat Functions
+        function toggleStellaChat() {
+            document.getElementById('stella-chat').classList.toggle('open');
+        }
+
+        async function sendStellaMessage() {
+            const input = document.getElementById('stella-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addStellaMessage(message, 'user');
+            input.value = '';
+
+            // Get or generate session ID
+            let sessionId = localStorage.getItem('stella-session-id');
+            if (!sessionId) {
+                sessionId = 'session-' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('stella-session-id', sessionId);
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/ai/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, sessionId })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    const sanitizedProducts = (result.data.products || []).map(p => ({
+                        ...p,
+                        id: p._id || p.id,
+                        image: p.images?.[0] || p.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'
+                    }));
+                    addStellaMessage(result.data.text, 'bot', sanitizedProducts);
+                } else {
+                    addStellaMessage("Oops! My style circuits are a bit tangled. Try again? 💖", 'bot');
+                }
+            } catch (error) {
+                console.error('Stella Error:', error);
+                addStellaMessage("I'm having trouble connecting right now, bestie! Check back in a bit! 💕", 'bot');
+            }
+        }
+
+        function sendQuickMessage(type) {
+            document.getElementById('stella-input').value = `Show me ${type} outfits`;
+            sendStellaMessage();
+        }
+
+        function addStellaMessage(text, sender, productsToShow = []) {
+            const messagesEl = document.getElementById('stella-messages');
+            let html = `<div class="stella-message ${sender}"><p>${text}</p>`;
+
+            if (productsToShow && productsToShow.length > 0) {
+                // IMPORTANT: Merge chat products into global products array
+                // so addToCart() can find them
+                productsToShow.forEach(chatProduct => {
+                    const existsInGlobal = products.some(p => p.id === chatProduct.id);
+                    if (!existsInGlobal) {
+                        products.push(chatProduct);
+                        console.log('✅ Added chat product to global array:', chatProduct.name);
+                    }
+                });
+
+                html += `<div style="margin-top: 1rem;">`;
+                productsToShow.forEach(p => {
+                    html += `
+                        <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; padding: 0.5rem; background: var(--cream); border-radius: 8px;">
+                            <img src="${p.image || (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'}" alt="${p.name}" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; font-size: 0.85rem;">${p.name}</div>
+                                <div style="color: var(--accent-purple); font-weight: 700;">₹${p.price.toLocaleString('en-IN')}</div>
+                            </div>
+                            <button onclick="addToCart('${p.id}')" style="background: var(--button-gradient); color: white; border: none; padding: 0.5rem 0.75rem; border-radius: 8px; cursor: pointer; font-size: 0.8rem;">Add</button>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            html += `</div>`;
+            messagesEl.innerHTML += html;
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+
+</html>

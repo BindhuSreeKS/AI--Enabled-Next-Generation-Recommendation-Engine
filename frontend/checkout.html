@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChicAI | Secure Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --lavender: #E8D5F2;
+            --lavender-dark: #C9A8E0;
+            --blush: #FFE4EC;
+            --blush-dark: #FFB8D1;
+            --mint: #D4F5E9;
+            --mint-dark: #A8E6CE;
+            --cream: #FFF9F0;
+            --text-primary: #2D2A4A;
+            --text-secondary: #6B6587;
+            --accent-purple: #9B7BCC;
+            --accent-pink: #F78FB3;
+            --button-gradient: linear-gradient(135deg, #C9A8E0 0%, #FFB8D1 100%);
+            --radius-lg: 24px;
+            --shadow-soft: 0 4px 20px rgba(155, 123, 204, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(200, 168, 224, 0.2);
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--button-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+        }
+
+        .checkout-box {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--lavender);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .order-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            height: fit-content;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--lavender);
+        }
+
+        .order-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .order-item-price {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .summary-details {
+            margin-top: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--lavender);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+        }
+
+        .btn-pay {
+            width: 100%;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(247, 143, 179, 0.4);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-option {
+            border: 2px solid var(--lavender);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .payment-option:hover {
+            border-color: var(--accent-purple);
+            background: var(--blush-dark);
+        }
+
+        .payment-option.active {
+            border-color: var(--accent-purple);
+            background: var(--lavender);
+        }
+
+        .payment-option input {
+            display: none;
+        }
+
+        .payment-icon {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        #success-screen {
+            display: none;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container" style="display: flex; justify-content: center; margin: 0 auto; padding: 0;">
+            <a href="/" class="logo" id="main-logo">ChicAI</a>
+        </div>
+    </header>
+
+    <div class="container" id="checkout-container">
+        <!-- Shipping Info -->
+        <div class="checkout-box">
+            <h2>🏠 Shipping Details</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Glamour Queen" required>
+                </div>
+                <div class="form-group">
+                    <label>Street Address</label>
+                    <input type="text" id="address" placeholder="123 Fashion Street" required>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="city" placeholder="Mumbai" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pincode</label>
+                        <input type="text" id="pincode" placeholder="400001" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                </div>
+
+                <h2 style="margin-top: 2rem;">💳 Payment Method</h2>
+                <div class="payment-methods" id="payment-methods">
+                    <label class="payment-option active">
+                        <input type="radio" name="paymentMethod" value="COD" checked>
+                        <span class="payment-icon">💵</span>
+                        <span class="payment-label">Cash on Delivery</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="PhonePe">
+                        <span class="payment-icon">🟣</span>
+                        <span class="payment-label">PhonePe</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Google Pay">
+                        <span class="payment-icon">🔵</span>
+                        <span class="payment-label">Google Pay</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="UPI">
+                        <span class="payment-icon">⚡</span>
+                        <span class="payment-label">UPI</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Card">
+                        <span class="payment-icon">💳</span>
+                        <span class="payment-label">Credit/Debit Card</span>
+                    </label>
+                </div>
+
+                <!-- PhonePe/Google Pay QR Section -->
+                <div id="upi-qr-section" style="display: none; margin-top: 1.5rem; text-align: center;">
+                    <div
+                        style="background: white; display: inline-block; padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-soft);">
+                        <p style="font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem;">🟣 Scan to Pay with PhonePe
+                        </p>
+                        <!-- Actual PhonePe QR Code -->
+                        <div id="qr-code-container"
+                            style="width: 280px; height: 280px; border-radius: 12px; overflow: hidden; margin: 0 auto; border: 3px solid var(--lavender-dark);">
+                            <img src="/assets/payment-qr.jpg" alt="PhonePe Payment QR Code"
+                                style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 1rem; font-weight: 500;">
+                            Pay to: <span style="color: var(--accent-purple); font-weight: 600;">Bindhu Gowda</span></p>
+                        <p style="font-size: 1.3rem; font-weight: 700; color: var(--accent-purple); margin-top: 0.5rem;"
+                            id="qr-amount">₹0</p>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 1rem;">✓ After payment,
+                        click
+                        "Pay & Place Order" below</p>
+                </div>
+
+                <!-- UPI ID Section -->
+                <div id="upi-id-section" style="display: none; margin-top: 1.5rem;">
+                    <div class="form-group">
+                        <label>UPI ID</label>
+                        <input type="text" id="upi-id" placeholder="yourname@upi">
+                        <small style="color: var(--text-secondary); font-size: 0.8rem;">e.g., name@paytm,
+                            phone@ybl</small>
+                    </div>
+                </div>
+
+                <!-- Card Details Section -->
+                <div id="card-details" style="display: none; margin-top: 1.5rem;">
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" id="card-name" placeholder="Name on card">
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <div style="position: relative;">
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                            <span id="card-type"
+                                style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 1.5rem;"></span>
+                        </div>
+                        <small id="card-error" style="color: #E74C3C; display: none;">Invalid card number</small>
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                            <small id="expiry-error" style="color: #E74C3C; display: none;">Invalid expiry</small>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="password" id="card-cvv" placeholder="•••" maxlength="4">
+                            <small id="cvv-error" style="color: #E74C3C; display: none;">Invalid CVV</small>
+                        </div>
+                    </div>
+                    <div
+                        style="background: var(--mint); padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; margin-top: 0.5rem;">
+                        🔒 Your payment information is secure and encrypted
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h2>🛍️ Order Summary</h2>
+            <div id="order-items-list">
+                <!-- Items will be injected here -->
+            </div>
+            <div class="summary-details">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="final-total">₹0</span>
+                </div>
+                <button type="submit" form="checkout-form" class="btn-pay">Pay & Place Order ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="success-screen">
+        <div class="success-icon">🎉</div>
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you for shopping with ChicAI Style, bestie! 💖</p>
+        <p>Your style upgrade is on its way! 🚚✨</p>
+        <p>Order ID: <span id="order-summary-id"
+                style="font-weight: 700; color: var(--accent-purple);">#CHI-00000</span></p>
+        <div style="margin-top: 2rem;">
+            <a href="/" class="btn-pay" style="text-decoration: none; display: inline-block;">Continue Shopping 🛍️</a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadOrderSummary();
+
+            // Fill user info if logged in
+            const user = JSON.parse(localStorage.getItem('chicai-user'));
+            if (user) {
+                document.getElementById('name').value = user.name;
+                // Phone is optional in some contexts, but let's try to prefill if available
+                if (user.phone) document.getElementById('phone').value = user.phone;
+            }
+        });
+
+        function checkAuth() {
+            const token = localStorage.getItem('chicai-token');
+            const user = JSON.parse(localStorage.getItem('chicai-user'));
+            const logo = document.getElementById('main-logo');
+
+            if (!token || !user) {
+                // Redirect to auth if not logged in
+                window.location.href = '/auth.html?redirect=checkout.html';
+                return;
+            }
+
+            // Change logo to icon for logged in users
+            logo.innerHTML = `<span style="font-size: 2rem;">✨</span>`;
+        }
+
+        function loadOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('chicai-cart')) || [];
+            const listEl = document.getElementById('order-items-list');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('final-total');
+
+            if (cart.length === 0) {
+                window.location.href = '/';
+                return;
+            }
+
+            let subtotal = 0;
+            listEl.innerHTML = cart.map(item => {
+                const itemTotal = (item.price * item.quantity);
+                subtotal += itemTotal;
+                return `
+                    <div class="order-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="order-item-info">
+                            <div class="order-item-name">${item.name} x ${item.quantity}</div>
+                            <div class="order-item-price">₹${itemTotal.toLocaleString('en-IN')}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            subtotalEl.innerText = `₹${subtotal.toLocaleString('en-IN')}`;
+            totalEl.innerText = `₹${subtotal.toLocaleString('en-IN')}`;
+
+            // Update QR amount
+            const qrAmount = document.getElementById('qr-amount');
+            if (qrAmount) qrAmount.innerText = `₹${subtotal.toLocaleString('en-IN')}`;
+        }
+
+        // Payment method selection logic
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+
+                const val = option.querySelector('input').value;
+
+                // Hide all payment sections first
+                document.getElementById('card-details').style.display = 'none';
+                document.getElementById('upi-qr-section').style.display = 'none';
+                document.getElementById('upi-id-section').style.display = 'none';
+
+                // Show relevant section based on payment method
+                if (val === 'Card') {
+                    document.getElementById('card-details').style.display = 'block';
+                } else if (val === 'PhonePe' || val === 'Google Pay') {
+                    document.getElementById('upi-qr-section').style.display = 'block';
+                } else if (val === 'UPI') {
+                    document.getElementById('upi-id-section').style.display = 'block';
+                }
+            });
+        });
+
+        // Card Number Formatting and Validation
+        const cardNumberInput = document.getElementById('card-number');
+        const cardTypeDisplay = document.getElementById('card-type');
+
+        if (cardNumberInput) {
+            cardNumberInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+                let formatted = '';
+                for (let i = 0; i < value.length; i++) {
+                    if (i > 0 && i % 4 === 0) formatted += ' ';
+                    formatted += value[i];
+                }
+                e.target.value = formatted;
+
+                // Detect card type
+                const cardType = detectCardType(value);
+                cardTypeDisplay.textContent = cardType;
+
+                // Validate using Luhn algorithm
+                const isValid = value.length >= 13 && luhnCheck(value);
+                document.getElementById('card-error').style.display = value.length > 0 && !isValid && value.length >= 13 ? 'block' : 'none';
+            });
+        }
+
+        function detectCardType(number) {
+            const patterns = {
+                visa: /^4/,
+                mastercard: /^5[1-5]/,
+                amex: /^3[47]/,
+                discover: /^6(?:011|5)/,
+                rupay: /^(60|65|81|82)/
+            };
+
+            if (patterns.visa.test(number)) return '💳 Visa';
+            if (patterns.mastercard.test(number)) return '💳 MC';
+            if (patterns.amex.test(number)) return '💳 Amex';
+            if (patterns.rupay.test(number)) return '💳 RuPay';
+            if (number.length > 0) return '💳';
+            return '';
+        }
+
+        function luhnCheck(value) {
+            let sum = 0;
+            let isEven = false;
+            for (let i = value.length - 1; i >= 0; i--) {
+                let digit = parseInt(value[i], 10);
+                if (isEven) {
+                    digit *= 2;
+                    if (digit > 9) digit -= 9;
+                }
+                sum += digit;
+                isEven = !isEven;
+            }
+            return sum % 10 === 0;
+        }
+
+        // Expiry Date Formatting
+        const expiryInput = document.getElementById('card-expiry');
+        if (expiryInput) {
+            expiryInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+
+                // Validate expiry
+                if (value.length === 5) {
+                    const [month, year] = value.split('/');
+                    const now = new Date();
+                    const expiry = new Date(2000 + parseInt(year), parseInt(month) - 1);
+                    const isValid = expiry > now && parseInt(month) >= 1 && parseInt(month) <= 12;
+                    document.getElementById('expiry-error').style.display = !isValid ? 'block' : 'none';
+                }
+            });
+        }
+
+        // CVV Validation
+        const cvvInput = document.getElementById('card-cvv');
+        if (cvvInput) {
+            cvvInput.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '');
+                const isValid = e.target.value.length >= 3 && e.target.value.length <= 4;
+                document.getElementById('cvv-error').style.display = e.target.value.length > 0 && !isValid ? 'block' : 'none';
+            });
+        }
+
+        // Validate Card Before Submit
+        function validateCardPayment() {
+            const cardNumber = document.getElementById('card-number').value.replace(/\s/g, '');
+            const cardName = document.getElementById('card-name').value;
+            const cardExpiry = document.getElementById('card-expiry').value;
+            const cardCvv = document.getElementById('card-cvv').value;
+
+            if (!cardName.trim()) {
+                alert('Please enter cardholder name');
+                return false;
+            }
+            if (!luhnCheck(cardNumber) || cardNumber.length < 13) {
+                alert('Please enter a valid card number');
+                return false;
+            }
+            if (cardExpiry.length !== 5) {
+                alert('Please enter a valid expiry date');
+                return false;
+            }
+            if (cardCvv.length < 3) {
+                alert('Please enter a valid CVV');
+                return false;
+            }
+            return true;
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btn = document.querySelector('.btn-pay');
+            const originalText = btn.innerText;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            // Validate card payment
+            if (paymentMethod === 'Card' && !validateCardPayment()) {
+                return;
+            }
+
+            // Validate UPI ID
+            if (paymentMethod === 'UPI') {
+                const upiId = document.getElementById('upi-id').value;
+                if (!upiId || !upiId.includes('@')) {
+                    alert('Please enter a valid UPI ID (e.g., name@upi)');
+                    return;
+                }
+            }
+
+            btn.innerText = "Processing... 💖";
+            btn.disabled = true;
+
+            try {
+                const cart = JSON.parse(localStorage.getItem('chicai-cart')) || [];
+                const token = localStorage.getItem('chicai-token');
+
+                const shippingAddress = {
+                    name: document.getElementById('name').value,
+                    phone: document.getElementById('phone').value,
+                    addressLine1: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    state: 'Maharashtra',
+                    pincode: document.getElementById('pincode').value
+                };
+
+                const response = await fetch(`${API_URL}/orders`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        items: cart,
+                        shippingAddress,
+                        paymentMethod
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    localStorage.removeItem('chicai-cart');
+                    document.getElementById('checkout-container').style.display = 'none';
+                    document.getElementById('success-screen').style.display = 'block';
+                    document.getElementById('order-summary-id').innerText = result.data.order.orderNumber;
+                } else {
+                    alert(JSON.stringify(result, null, 2));
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Something went wrong. Please try again.');
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
